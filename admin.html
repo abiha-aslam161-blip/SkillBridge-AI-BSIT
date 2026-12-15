@@ -1,0 +1,1070 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge AI | Admin Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: "#7157E8",
+        navy: "#172F68",
+        lavender: "#F3EEFF",
+        skysoft: "#EFF7FF",
+        greensoft: "#EFFAF3",
+        peachsoft: "#FFF3EC"
+      },
+      fontFamily: { inter: ["Inter", "sans-serif"] }
+    }
+  }
+};
+</script>
+
+<style>
+:root {
+  --sb-brand:#6652D9;
+  --sb-ink:#172554;
+  --sb-muted:#64748b;
+  --sb-line:#e8eaf2;
+  --sb-shadow:0 14px 40px rgba(25,35,75,.07);
+}
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { font-family:Inter,sans-serif; color:var(--sb-ink); background:#f6f7fb; }
+::selection { background:#e8e3ff; color:#30236f; }
+button,input,select,textarea,a { transition:all .18s ease; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:3px solid #b8adff; outline-offset:2px;
+}
+input:not([type=checkbox]),select,textarea {
+  border-radius:13px!important;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:var(--sb-brand)!important;
+  box-shadow:0 0 0 4px rgba(102,82,217,.12)!important;
+}
+.feature-card,.career-card {
+  border:1px solid var(--sb-line);
+  box-shadow:0 5px 18px rgba(25,35,75,.035);
+  border-radius:20px;
+}
+.career-card:hover { transform:translateY(-2px); box-shadow:var(--sb-shadow); }
+.sidebar-link { border-radius:12px; font-weight:550; }
+.section-card {
+  background:white;
+  border:1px solid var(--sb-line);
+  border-radius:20px;
+  box-shadow:0 6px 22px rgba(25,35,75,.035);
+}
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; min-width:650px; }
+th,td { padding:14px 16px; text-align:left; border-bottom:1px solid #edf0f5; font-size:13px; }
+th { color:#64748b; font-weight:700; background:#fafbff; }
+td { color:#334155; }
+.badge { display:inline-block; padding:5px 9px; border-radius:20px; font-size:11px; font-weight:700; }
+.badge-beginner { background:#effaf3; color:#24834b; }
+.badge-intermediate { background:#eff7ff; color:#2671b9; }
+.badge-advanced { background:#fff3ec; color:#c16b2c; }
+.status-message { padding:12px 16px; border-radius:12px; font-size:13px; }
+@media(max-width:640px) {
+  main { padding-left:14px!important; padding-right:14px!important; }
+  .section-card { padding:18px!important; }
+}
+</style>
+</head>
+
+<body class="font-inter">
+
+<!-- NAVBAR -->
+<nav class="bg-white border-b border-purple-100 px-5 py-4 sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-lavender flex items-center justify-center text-brand text-xl font-extrabold">S</div>
+      <div>
+        <h1 class="font-extrabold text-navy text-lg">SkillBridge</h1>
+        <p class="text-xs text-slate-400">Admin Panel</p>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-3">
+      <span id="adminName" class="hidden sm:block text-sm text-slate-500">Administrator</span>
+      <a href="dashboard.html" class="hidden sm:block text-sm font-semibold text-slate-600 hover:text-brand">Student Dashboard</a>
+      <a href="index.html" class="text-sm bg-brand text-white px-4 py-2 rounded-xl hover:bg-purple-700">Home</a>
+    </div>
+
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-5 py-9">
+
+  <!-- PAGE HEADING -->
+  <div class="mb-7">
+    <p class="text-brand font-bold text-sm mb-2">ADMINISTRATION</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold text-navy">Admin Dashboard</h1>
+    <p class="text-slate-500 mt-2">Manage careers, skills, learning resources and student records.</p>
+  </div>
+
+  <div id="pageMessage" class="hidden mb-6 status-message"></div>
+
+  <!-- LOADING -->
+  <div id="loadingPanel" class="section-card p-8 text-center mb-8">
+    <p class="text-slate-500 text-sm">Verifying admin access and loading dashboard...</p>
+  </div>
+
+  <!-- DASHBOARD CONTENT -->
+  <div id="dashboardContent" class="hidden">
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="mb-10">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-5">
+        <div>
+          <h2 class="text-xl font-bold text-navy">Overview</h2>
+          <p class="text-sm text-slate-500 mt-1">Live information from your database.</p>
+        </div>
+        <button id="refreshAll" class="text-sm font-semibold text-brand bg-lavender px-4 py-2 rounded-xl">↻ Refresh Data</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+        <div class="feature-card bg-white p-5">
+          <p class="text-sm text-slate-500">Total Students</p>
+          <h3 id="studentCount" class="text-3xl font-extrabold text-navy mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-2">Registered accounts</p>
+        </div>
+
+        <div class="feature-card bg-white p-5">
+          <p class="text-sm text-slate-500">Total Careers</p>
+          <h3 id="careerCount" class="text-3xl font-extrabold text-navy mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-2">Career paths</p>
+        </div>
+
+        <div class="feature-card bg-white p-5">
+          <p class="text-sm text-slate-500">Total Skills</p>
+          <h3 id="skillCount" class="text-3xl font-extrabold text-navy mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-2">Required skills</p>
+        </div>
+
+        <div class="feature-card bg-white p-5">
+          <p class="text-sm text-slate-500">Resources</p>
+          <h3 id="resourceCount" class="text-3xl font-extrabold text-navy mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-2">Learning materials</p>
+        </div>
+
+        <div class="feature-card bg-white p-5">
+          <p class="text-sm text-slate-500">Assessments</p>
+          <h3 id="assessmentCount" class="text-3xl font-extrabold text-navy mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-2">Submitted assessments</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CAREER MANAGEMENT -->
+    <section id="careers" class="section-card p-6 mb-9">
+
+      <div class="mb-6">
+        <p class="text-xs font-bold text-brand mb-2">CAREER DATABASE</p>
+        <h2 class="text-xl font-bold text-navy">Career Management</h2>
+        <p class="text-sm text-slate-500 mt-1">Create and manage career paths and their required skills.</p>
+      </div>
+
+      <form id="careerForm" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <input type="hidden" id="careerId">
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Career Name</label>
+          <input id="careerName" type="text" required maxlength="150"
+            placeholder="e.g. Software Developer"
+            class="w-full border border-slate-200 px-4 py-3 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Interest Category</label>
+          <select id="careerInterest" required class="w-full border border-slate-200 px-4 py-3 outline-none">
+            <option value="">Select category</option>
+            <option>Programming</option>
+            <option>Web Development</option>
+            <option>Design</option>
+            <option>Data Analysis</option>
+            <option>Cybersecurity</option>
+            <option>Business</option>
+            <option>General</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold mb-2">Career Description</label>
+          <textarea id="careerDescription" required rows="3" maxlength="5000"
+            placeholder="Describe this career..."
+            class="w-full border border-slate-200 px-4 py-3 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Required Skills</label>
+          <input id="careerSkills" type="text" required
+            placeholder="Python, JavaScript, Problem Solving"
+            class="w-full border border-slate-200 px-4 py-3 outline-none">
+          <p class="text-xs text-slate-400 mt-2">Separate skills with commas.</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Skill Difficulty Level</label>
+          <select id="skillImportance" required class="w-full border border-slate-200 px-4 py-3 outline-none">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <p class="text-xs text-slate-400 mt-2">This level will apply to all skills entered above.</p>
+        </div>
+
+        <div class="md:col-span-2 flex gap-3 flex-wrap">
+          <button id="careerSubmit" type="submit" class="bg-brand text-white px-6 py-3 rounded-xl font-semibold hover:bg-purple-700">+ Add Career</button>
+          <button id="cancelCareerEdit" type="button" class="hidden bg-slate-100 text-slate-600 px-6 py-3 rounded-xl font-semibold">Cancel Edit</button>
+        </div>
+
+      </form>
+
+      <div class="mt-10">
+        <div class="flex flex-col sm:flex-row justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-bold text-navy text-lg">Available Careers</h3>
+            <p class="text-xs text-slate-400 mt-1">Records loaded from MySQL.</p>
+          </div>
+          <input id="careerSearch" type="search" placeholder="Search careers..."
+            class="border border-slate-200 px-4 py-2 text-sm outline-none">
+        </div>
+
+        <div id="careerList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+    </section>
+
+    <!-- RESOURCE MANAGEMENT -->
+    <section id="resources" class="section-card p-6 mb-9">
+
+      <div class="mb-6">
+        <p class="text-xs font-bold text-blue-600 mb-2">LEARNING LIBRARY</p>
+        <h2 class="text-xl font-bold text-navy">Learning Resource Management</h2>
+        <p class="text-sm text-slate-500 mt-1">Add and manage websites and learning materials for students.</p>
+      </div>
+
+      <form id="resourceForm" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <input type="hidden" id="resourceId">
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Resource Name</label>
+          <input id="resourceName" type="text" required maxlength="150"
+            placeholder="e.g. freeCodeCamp"
+            class="w-full border border-slate-200 px-4 py-3 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Category</label>
+          <select id="resourceCategory" required class="w-full border border-slate-200 px-4 py-3 outline-none">
+            <option value="">Select category</option>
+            <option>Programming</option>
+            <option>Web Development</option>
+            <option>Design</option>
+            <option>Data Analysis</option>
+            <option>Cybersecurity</option>
+            <option>Business</option>
+            <option>General</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Website URL</label>
+          <input id="resourceURL" type="url" required maxlength="500"
+            placeholder="https://example.com"
+            class="w-full border border-slate-200 px-4 py-3 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Description</label>
+          <input id="resourceDescription" type="text" required
+            placeholder="What can students learn here?"
+            class="w-full border border-slate-200 px-4 py-3 outline-none">
+        </div>
+
+        <div class="md:col-span-2 flex gap-3 flex-wrap">
+          <button id="resourceSubmit" type="submit" class="bg-[#367DC5] text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700">+ Add Resource</button>
+          <button id="cancelResourceEdit" type="button" class="hidden bg-slate-100 text-slate-600 px-6 py-3 rounded-xl font-semibold">Cancel Edit</button>
+        </div>
+
+      </form>
+
+      <div class="mt-10">
+        <h3 class="font-bold text-navy text-lg mb-5">Available Resources</h3>
+        <div id="resourceList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+    </section>
+
+    <!-- STUDENT MANAGEMENT -->
+    <section id="students" class="section-card p-6 mb-9">
+
+      <div class="flex flex-col sm:flex-row justify-between gap-3 mb-6">
+        <div>
+          <p class="text-xs font-bold text-brand mb-2">USER RECORDS</p>
+          <h2 class="text-xl font-bold text-navy">Student Management</h2>
+          <p class="text-sm text-slate-500 mt-1">View registered student accounts.</p>
+        </div>
+        <input id="studentSearch" type="search" placeholder="Search students..."
+          class="border border-slate-200 px-4 py-2 text-sm outline-none self-start">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Email Address</th>
+              <th>Registration Date</th>
+              <th>Student ID</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable">
+            <tr><td colspan="4" class="text-center text-slate-400">Loading students...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ASSESSMENT RECORDS -->
+    <section id="assessments" class="section-card p-6 mb-9">
+
+      <div class="flex flex-col sm:flex-row justify-between gap-3 mb-6">
+        <div>
+          <p class="text-xs font-bold text-brand mb-2">STUDENT RESPONSES</p>
+          <h2 class="text-xl font-bold text-navy">Assessment Records</h2>
+          <p class="text-sm text-slate-500 mt-1">Review students' submitted assessment information.</p>
+        </div>
+        <input id="assessmentSearch" type="search" placeholder="Search assessments..."
+          class="border border-slate-200 px-4 py-2 text-sm outline-none self-start">
+      </div>
+
+      <div id="assessmentList" class="space-y-4">
+        <p class="text-sm text-slate-400">Loading assessment records...</p>
+      </div>
+
+    </section>
+
+    <!-- FOOTER NOTE -->
+    <div class="bg-[#F3EEFF] border border-purple-100 rounded-2xl p-5">
+      <h3 class="font-bold text-navy">Database Connected</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        Career paths, skills, resources, students and assessment records are loaded from the SkillBridge MySQL database.
+      </p>
+    </div>
+
+    <p class="text-center text-xs text-slate-400 mt-10">
+      SkillBridge AI © 2026 | Admin Management Panel
+    </p>
+
+  </div>
+</main>
+
+<script>
+"use strict";
+
+// ----------------------------------------
+// API CONFIGURATION
+// ----------------------------------------
+
+const API = {
+  check: "backend/admin_check.php",
+  stats: "backend/get_admin_stats.php",
+  careers: "backend/get_admin_careers.php",
+  saveCareer: "backend/save_admin_career.php",
+  deleteCareer: "backend/delete_admin_career.php",
+  resources: "backend/get_admin_resources.php",
+  saveResource: "backend/save_admin_resource.php",
+  deleteResource: "backend/delete_admin_resource.php",
+  students: "backend/get_admin_students.php",
+  assessments: "backend/get_admin_assessments.php"
+};
+
+let careers = [];
+let resources = [];
+let students = [];
+let assessments = [];
+
+let editingCareerId = null;
+let editingResourceId = null;
+
+// ----------------------------------------
+// ELEMENT HELPERS
+// ----------------------------------------
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function showMessage(message, type = "success") {
+  const box = $("pageMessage");
+
+  box.textContent = message;
+  box.className = "mb-6 status-message";
+
+  if (type === "error") {
+    box.classList.add("bg-red-50", "text-red-700", "border", "border-red-100");
+  } else {
+    box.classList.add("bg-green-50", "text-green-700", "border", "border-green-100");
+  }
+
+  box.classList.remove("hidden");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function apiRequest(url, options = {}) {
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    ...options,
+    headers: {
+      ...(options.headers || {})
+    }
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Server returned an invalid response.");
+  }
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error(data.message || "Admin access denied. Please login again.");
+  }
+
+  if (!response.ok || data.success === false) {
+    throw new Error(data.message || "Request failed.");
+  }
+
+  return data;
+}
+
+function postJSON(url, body) {
+  return apiRequest(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+
+  const date = new Date(String(value).replace(" ", "T"));
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return date.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+function parseList(value) {
+  if (Array.isArray(value)) return value;
+
+  if (typeof value !== "string" || !value.trim()) return [];
+
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : [value];
+  } catch {
+    return value.split(",").map(item => item.trim()).filter(Boolean);
+  }
+}
+
+// ----------------------------------------
+// ADMIN AUTHENTICATION
+// ----------------------------------------
+
+async function verifyAdmin() {
+  try {
+    const data = await apiRequest(API.check);
+
+    $("adminName").textContent =
+      data.admin?.name || "Administrator";
+
+    $("loadingPanel").classList.add("hidden");
+    $("dashboardContent").classList.remove("hidden");
+
+    await loadAllData();
+
+  } catch (error) {
+    $("loadingPanel").innerHTML = `
+      <div class="text-center">
+        <h2 class="font-bold text-red-600 text-lg">Admin Access Required</h2>
+        <p class="text-sm text-slate-500 mt-2">${escapeHTML(error.message)}</p>
+        <a href="login.html" class="inline-block mt-5 bg-brand text-white px-5 py-3 rounded-xl font-semibold">
+          Go to Login
+        </a>
+      </div>
+    `;
+  }
+}
+
+// ----------------------------------------
+// LOAD ALL DATA
+// ----------------------------------------
+
+async function loadAllData() {
+  await Promise.allSettled([
+    loadStatistics(),
+    loadCareers(),
+    loadResources(),
+    loadStudents(),
+    loadAssessments()
+  ]);
+}
+
+$("refreshAll").addEventListener("click", async function () {
+  this.disabled = true;
+  this.textContent = "Refreshing...";
+
+  await loadAllData();
+
+  this.disabled = false;
+  this.textContent = "↻ Refresh Data";
+
+  showMessage("Dashboard data refreshed successfully.");
+});
+
+// ----------------------------------------
+// STATISTICS
+// ----------------------------------------
+
+async function loadStatistics() {
+  try {
+    const data = await apiRequest(API.stats);
+    const stats = data.statistics;
+
+    $("studentCount").textContent = stats.students ?? 0;
+    $("careerCount").textContent = stats.careers ?? 0;
+    $("skillCount").textContent = stats.skills ?? 0;
+    $("resourceCount").textContent = stats.resources ?? 0;
+    $("assessmentCount").textContent = stats.assessments ?? 0;
+
+  } catch (error) {
+    console.error("Statistics:", error);
+    showMessage("Could not load statistics: " + error.message, "error");
+  }
+}
+
+// ----------------------------------------
+// CAREER MANAGEMENT
+// ----------------------------------------
+
+async function loadCareers() {
+  try {
+    const data = await apiRequest(API.careers);
+    careers = data.careers || [];
+    renderCareers();
+
+  } catch (error) {
+    $("careerList").textContent = "Unable to load careers: " + error.message;
+  }
+}
+
+function renderCareers() {
+  const list = $("careerList");
+  const query = $("careerSearch").value.trim().toLowerCase();
+
+  list.replaceChildren();
+
+  const filtered = careers.filter(career =>
+    String(career.title || "").toLowerCase().includes(query) ||
+    String(career.category || "").toLowerCase().includes(query)
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = `
+      <div class="col-span-full text-center bg-slate-50 rounded-xl p-8">
+        <p class="text-slate-400 text-sm">No careers found.</p>
+      </div>`;
+    return;
+  }
+
+  filtered.forEach(career => {
+    const card = document.createElement("div");
+    card.className = "career-card bg-[#FCFBFF] p-5";
+
+    const skillHTML = (career.skills || []).map(skill => {
+      const level = String(skill.importance || "beginner").toLowerCase();
+      return `
+        <div class="flex justify-between items-center gap-2 py-2 border-b border-purple-50 last:border-0">
+          <span class="text-sm text-slate-600">${escapeHTML(skill.name)}</span>
+          <span class="badge badge-${escapeHTML(level)}">${escapeHTML(level)}</span>
+        </div>`;
+    }).join("");
+
+    card.innerHTML = `
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <h3 class="font-bold text-navy text-lg">${escapeHTML(career.title)}</h3>
+          <p class="text-xs text-brand font-semibold mt-1">${escapeHTML(career.category || "General")}</p>
+        </div>
+        <span class="text-xs bg-lavender text-brand rounded-lg px-2 py-1">ID: ${career.id}</span>
+      </div>
+
+      <p class="text-sm text-slate-500 mt-3">${escapeHTML(career.description || "")}</p>
+
+      <div class="mt-4">
+        <p class="text-xs font-bold text-slate-500 mb-2">REQUIRED SKILLS (${(career.skills || []).length})</p>
+        ${skillHTML || '<p class="text-xs text-slate-400">No skills added.</p>'}
+      </div>
+
+      <div class="flex gap-2 mt-4">
+        <button type="button" data-action="edit" class="px-4 py-2 rounded-lg bg-lavender text-brand text-sm font-semibold">Edit</button>
+        <button type="button" data-action="delete" class="px-4 py-2 rounded-lg bg-red-50 text-red-500 text-sm font-semibold">Delete</button>
+      </div>
+    `;
+
+    card.querySelector('[data-action="edit"]').addEventListener("click", () => editCareer(career.id));
+    card.querySelector('[data-action="delete"]').addEventListener("click", () => deleteCareer(career.id));
+
+    list.appendChild(card);
+  });
+}
+
+$("careerSearch").addEventListener("input", renderCareers);
+
+function editCareer(id) {
+  const career = careers.find(item => Number(item.id) === Number(id));
+  if (!career) return;
+
+  editingCareerId = Number(career.id);
+
+  $("careerId").value = career.id;
+  $("careerName").value = career.title || "";
+  $("careerInterest").value = career.category || "";
+  $("careerDescription").value = career.description || "";
+  $("careerSkills").value = (career.skills || []).map(skill => skill.name).join(", ");
+
+  const levels = (career.skills || []).map(skill => skill.importance);
+  const sameLevel = levels.length && levels.every(level => level === levels[0]);
+
+  $("skillImportance").value = sameLevel ? levels[0] : "beginner";
+
+  $("careerSubmit").textContent = "Update Career";
+  $("cancelCareerEdit").classList.remove("hidden");
+
+  $("careerForm").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function resetCareerForm() {
+  editingCareerId = null;
+  $("careerForm").reset();
+  $("careerId").value = "";
+  $("careerSubmit").textContent = "+ Add Career";
+  $("cancelCareerEdit").classList.add("hidden");
+}
+
+$("cancelCareerEdit").addEventListener("click", resetCareerForm);
+
+$("careerForm").addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const title = $("careerName").value.trim();
+  const category = $("careerInterest").value;
+  const description = $("careerDescription").value.trim();
+
+  const skillNames = $("careerSkills").value
+    .split(",")
+    .map(skill => skill.trim())
+    .filter(Boolean);
+
+  const importance = $("skillImportance").value;
+
+  if (!skillNames.length) {
+    showMessage("Please enter at least one required skill.", "error");
+    return;
+  }
+
+  const uniqueSkills = [...new Set(skillNames.map(name => name.toLowerCase()))];
+
+  if (uniqueSkills.length !== skillNames.length) {
+    showMessage("Please remove duplicate skill names.", "error");
+    return;
+  }
+
+  const skills = skillNames.map(name => ({
+    name,
+    importance
+  }));
+
+  const payload = {
+    id: editingCareerId || 0,
+    title,
+    category,
+    description,
+    skills
+  };
+
+  const button = $("careerSubmit");
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const data = await postJSON(API.saveCareer, payload);
+
+    resetCareerForm();
+
+    await Promise.all([loadCareers(), loadStatistics()]);
+
+    showMessage(data.message || "Career saved successfully.");
+
+  } catch (error) {
+    showMessage(error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = editingCareerId ? "Update Career" : "+ Add Career";
+  }
+});
+
+async function deleteCareer(id) {
+  const career = careers.find(item => Number(item.id) === Number(id));
+
+  if (!career) return;
+
+  const confirmed = confirm(
+    `Delete "${career.title}" and all its associated skills?`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const data = await postJSON(API.deleteCareer, { id: Number(id) });
+
+    await Promise.all([loadCareers(), loadStatistics()]);
+
+    showMessage(data.message || "Career deleted successfully.");
+
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
+
+// ----------------------------------------
+// RESOURCE MANAGEMENT
+// ----------------------------------------
+
+async function loadResources() {
+  try {
+    const data = await apiRequest(API.resources);
+    resources = data.resources || [];
+    renderResources();
+
+  } catch (error) {
+    $("resourceList").textContent = "Unable to load resources: " + error.message;
+  }
+}
+
+function renderResources() {
+  const list = $("resourceList");
+  list.replaceChildren();
+
+  if (!resources.length) {
+    list.innerHTML = `
+      <div class="col-span-full text-center bg-slate-50 rounded-xl p-8">
+        <p class="text-slate-400 text-sm">No learning resources available.</p>
+      </div>`;
+    return;
+  }
+
+  resources.forEach(resource => {
+    const card = document.createElement("div");
+    card.className = "career-card bg-[#FBFDFF] p-5";
+
+    card.innerHTML = `
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <h3 class="font-bold text-navy text-lg">${escapeHTML(resource.title)}</h3>
+          <p class="text-xs text-blue-600 mt-1 font-semibold">${escapeHTML(resource.category || "General")}</p>
+        </div>
+        <span class="text-xs bg-skysoft text-blue-600 rounded-lg px-2 py-1">ID: ${resource.id}</span>
+      </div>
+
+      <p class="text-sm text-slate-500 mt-3">${escapeHTML(resource.description || "")}</p>
+
+      <a href="${escapeHTML(resource.url || "#")}" target="_blank" rel="noopener noreferrer"
+        class="text-sm text-brand font-semibold block mt-3 break-all">Visit Website ↗</a>
+
+      <div class="flex gap-2 mt-4">
+        <button type="button" data-action="edit" class="px-4 py-2 rounded-lg bg-lavender text-brand text-sm font-semibold">Edit</button>
+        <button type="button" data-action="delete" class="px-4 py-2 rounded-lg bg-red-50 text-red-500 text-sm font-semibold">Delete</button>
+      </div>
+    `;
+
+    card.querySelector('[data-action="edit"]').addEventListener("click", () => editResource(resource.id));
+    card.querySelector('[data-action="delete"]').addEventListener("click", () => deleteResource(resource.id));
+
+    list.appendChild(card);
+  });
+}
+
+function editResource(id) {
+  const resource = resources.find(item => Number(item.id) === Number(id));
+  if (!resource) return;
+
+  editingResourceId = Number(resource.id);
+
+  $("resourceId").value = resource.id;
+  $("resourceName").value = resource.title || "";
+  $("resourceCategory").value = resource.category || "";
+  $("resourceURL").value = resource.url || "";
+  $("resourceDescription").value = resource.description || "";
+
+  $("resourceSubmit").textContent = "Update Resource";
+  $("cancelResourceEdit").classList.remove("hidden");
+
+  $("resourceForm").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function resetResourceForm() {
+  editingResourceId = null;
+  $("resourceForm").reset();
+  $("resourceId").value = "";
+  $("resourceSubmit").textContent = "+ Add Resource";
+  $("cancelResourceEdit").classList.add("hidden");
+}
+
+$("cancelResourceEdit").addEventListener("click", resetResourceForm);
+
+$("resourceForm").addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const url = $("resourceURL").value.trim();
+
+  try {
+    const parsedURL = new URL(url);
+
+    if (!["http:", "https:"].includes(parsedURL.protocol)) {
+      throw new Error("Only HTTP and HTTPS website links are allowed.");
+    }
+
+  } catch (error) {
+    showMessage(error.message || "Please enter a valid website URL.", "error");
+    return;
+  }
+
+  const payload = {
+    id: editingResourceId || 0,
+    title: $("resourceName").value.trim(),
+    category: $("resourceCategory").value,
+    url,
+    description: $("resourceDescription").value.trim()
+  };
+
+  const button = $("resourceSubmit");
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const data = await postJSON(API.saveResource, payload);
+
+    resetResourceForm();
+
+    await Promise.all([loadResources(), loadStatistics()]);
+
+    showMessage(data.message || "Resource saved successfully.");
+
+  } catch (error) {
+    showMessage(error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = editingResourceId ? "Update Resource" : "+ Add Resource";
+  }
+});
+
+async function deleteResource(id) {
+  const resource = resources.find(item => Number(item.id) === Number(id));
+  if (!resource) return;
+
+  if (!confirm(`Delete "${resource.title}"?`)) return;
+
+  try {
+    const data = await postJSON(API.deleteResource, { id: Number(id) });
+
+    await Promise.all([loadResources(), loadStatistics()]);
+
+    showMessage(data.message || "Resource deleted successfully.");
+
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
+
+// ----------------------------------------
+// STUDENT MANAGEMENT
+// ----------------------------------------
+
+async function loadStudents() {
+  try {
+    const data = await apiRequest(API.students);
+    students = data.students || [];
+    renderStudents();
+
+  } catch (error) {
+    $("studentTable").innerHTML = `
+      <tr><td colspan="4" class="text-center text-red-500">${escapeHTML(error.message)}</td></tr>`;
+  }
+}
+
+function renderStudents() {
+  const tbody = $("studentTable");
+  const query = $("studentSearch").value.trim().toLowerCase();
+
+  tbody.replaceChildren();
+
+  const filtered = students.filter(student =>
+    String(student.name || "").toLowerCase().includes(query) ||
+    String(student.email || "").toLowerCase().includes(query)
+  );
+
+  if (!filtered.length) {
+    tbody.innerHTML = `
+      <tr><td colspan="4" class="text-center text-slate-400">No students found.</td></tr>`;
+    return;
+  }
+
+  filtered.forEach(student => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td class="font-semibold text-navy">${escapeHTML(student.name)}</td>
+      <td>${escapeHTML(student.email)}</td>
+      <td>${escapeHTML(formatDate(student.created_at))}</td>
+      <td>#${Number(student.id)}</td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+
+$("studentSearch").addEventListener("input", renderStudents);
+
+// ----------------------------------------
+// ASSESSMENT RECORDS
+// ----------------------------------------
+
+async function loadAssessments() {
+  try {
+    const data = await apiRequest(API.assessments);
+    assessments = data.assessments || [];
+    renderAssessments();
+
+  } catch (error) {
+    $("assessmentList").textContent = "Unable to load assessments: " + error.message;
+  }
+}
+
+function renderAssessments() {
+  const list = $("assessmentList");
+  const query = $("assessmentSearch").value.trim().toLowerCase();
+
+  list.replaceChildren();
+
+  const filtered = assessments.filter(item =>
+    String(item.student_name || "").toLowerCase().includes(query) ||
+    String(item.student_email || "").toLowerCase().includes(query) ||
+    String(item.field || "").toLowerCase().includes(query) ||
+    String(item.goal || "").toLowerCase().includes(query)
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = `
+      <div class="text-center bg-slate-50 rounded-xl p-8">
+        <p class="text-slate-400 text-sm">No assessment records found.</p>
+      </div>`;
+    return;
+  }
+
+  filtered.forEach(item => {
+    const interests = parseList(item.interests);
+    const skills = parseList(item.current_skills);
+
+    const card = document.createElement("article");
+    card.className = "border border-purple-100 rounded-xl p-5 bg-[#FCFBFF]";
+
+    card.innerHTML = `
+      <div class="flex flex-col sm:flex-row justify-between gap-3">
+        <div>
+          <h3 class="font-bold text-navy">${escapeHTML(item.student_name)}</h3>
+          <p class="text-xs text-slate-500 mt-1">${escapeHTML(item.student_email)}</p>
+        </div>
+        <div class="sm:text-right">
+          <span class="badge bg-lavender text-brand">Assessment #${Number(item.id)}</span>
+          <p class="text-xs text-slate-400 mt-2">${escapeHTML(formatDate(item.created_at))}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+        <div>
+          <p class="text-xs text-slate-400 font-semibold">EDUCATION</p>
+          <p class="text-sm text-slate-700 mt-1">${escapeHTML(item.education || "—")}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-semibold">FIELD</p>
+          <p class="text-sm text-slate-700 mt-1">${escapeHTML(item.field || "—")}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-semibold">CAREER GOAL</p>
+          <p class="text-sm text-slate-700 mt-1">${escapeHTML(item.goal || "—")}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-semibold">DAILY LEARNING TIME</p>
+          <p class="text-sm text-slate-700 mt-1">${escapeHTML(item.pace || "—")}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-semibold">INTERESTS</p>
+          <p class="text-sm text-slate-700 mt-1">${interests.map(escapeHTML).join(", ") || "—"}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-semibold">CURRENT SKILLS</p>
+          <p class="text-sm text-slate-700 mt-1">${skills.map(escapeHTML).join(", ") || "—"}</p>
+        </div>
+      </div>
+    `;
+
+    list.appendChild(card);
+  });
+}
+
+$("assessmentSearch").addEventListener("input", renderAssessments);
+
+// ----------------------------------------
+// START DASHBOARD
+// ----------------------------------------
+
+verifyAdmin();
+
+</script>
+
+</body>
+</html>

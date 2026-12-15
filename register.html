@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SkillBridge AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#7157E8",
+                        navy: "#172F68",
+                        lavender: "#F3EEFF",
+                        page: "#FAF9FF"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        heading: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-page text-navy font-sans min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-purple-100">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-brand text-white flex items-center justify-center text-2xl font-bold">
+                    S
+                </div>
+
+                <div>
+                    <h1 class="text-xl font-extrabold font-heading">
+                        SkillBridge <span class="text-brand">AI</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">
+                        Discover Your Potential. Build Your Future.
+                    </p>
+                </div>
+            </a>
+
+            <a href="index.html"
+               class="text-sm font-semibold text-slate-600 hover:text-brand transition">
+                Home
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- Main Section -->
+    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16">
+
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            <!-- Left Section -->
+            <section class="space-y-9">
+
+                <div>
+                    <span class="inline-flex items-center gap-2 bg-lavender text-brand px-4 py-2 rounded-full text-xs font-bold tracking-wider">
+                        <span class="w-2 h-2 bg-brand rounded-full"></span>
+                        START YOUR JOURNEY
+                    </span>
+
+                    <h2 class="font-heading text-4xl sm:text-5xl font-extrabold leading-tight mt-7 text-navy">
+                        Discover your path.
+                        <span class="text-brand">Build your future.</span>
+                    </h2>
+
+                    <p class="text-slate-500 leading-relaxed mt-6 max-w-lg">
+                        Your interests and skills can lead to exciting career
+                        opportunities. Create your account and start building
+                        a roadmap towards your professional goals.
+                    </p>
+                </div>
+
+
+                <!-- Feature Cards -->
+                <div class="grid sm:grid-cols-2 gap-5">
+
+                    <div class="bg-white border border-purple-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+
+                        <div class="w-12 h-12 rounded-xl bg-lavender flex items-center justify-center text-2xl">
+                            🧭
+                        </div>
+
+                        <h3 class="font-heading font-extrabold text-lg mt-5">
+                            Career Guidance
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                            Discover career paths that match your interests
+                            and future goals.
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-white border border-purple-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">
+                            🌱
+                        </div>
+
+                        <h3 class="font-heading font-extrabold text-lg mt-5">
+                            Skill Development
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                            Build useful skills through a structured
+                            learning roadmap.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="border-l-4 border-brand pl-5 py-1">
+                    <p class="text-sm text-slate-500 italic leading-relaxed">
+                        "Your future is created by what you learn and
+                        the steps you take today."
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- Right Section: Registration Form -->
+            <section class="w-full max-w-xl mx-auto lg:ml-auto">
+
+                <div class="bg-white border border-purple-100 rounded-3xl shadow-xl shadow-purple-100/50 p-7 sm:p-10">
+
+                    <div class="mb-8">
+
+                        <span class="text-xs font-bold text-brand tracking-widest">
+                            CREATE YOUR ACCOUNT
+                        </span>
+
+                        <h2 class="font-heading text-3xl font-extrabold text-navy mt-3">
+                            Join SkillBridge
+                        </h2>
+
+                        <p class="text-sm text-slate-500 mt-2">
+                            Enter your details to get started.
+                        </p>
+
+                    </div>
+
+
+                    <form id="registerForm" class="space-y-5">
+
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName"
+                                   class="block text-sm font-semibold text-slate-700 mb-2">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                maxlength="70"
+                                required
+                                autocomplete="name"
+                                placeholder="Enter your full name"
+                                class="w-full px-4 py-3.5 rounded-xl border border-purple-100 bg-[#FCFBFF] outline-none focus:border-brand focus:ring-4 focus:ring-purple-100 transition"
+                            >
+                        </div>
+
+
+                        <!-- Email -->
+                        <div>
+                            <label for="email"
+                                   class="block text-sm font-semibold text-slate-700 mb-2">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                maxlength="150"
+                                required
+                                autocomplete="email"
+                                placeholder="example@email.com"
+                                class="w-full px-4 py-3.5 rounded-xl border border-purple-100 bg-[#FCFBFF] outline-none focus:border-brand focus:ring-4 focus:ring-purple-100 transition"
+                            >
+                        </div>
+
+
+                        <!-- Password -->
+                        <div>
+                            <label for="password"
+                                   class="block text-sm font-semibold text-slate-700 mb-2">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                minlength="8"
+                                required
+                                autocomplete="new-password"
+                                placeholder="Create a password"
+                                class="w-full px-4 py-3.5 rounded-xl border border-purple-100 bg-[#FCFBFF] outline-none focus:border-brand focus:ring-4 focus:ring-purple-100 transition"
+                            >
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Use at least 8 characters.
+                            </p>
+                        </div>
+
+
+                        <!-- Confirm Password -->
+                        <div>
+                            <label for="confirmPassword"
+                                   class="block text-sm font-semibold text-slate-700 mb-2">
+                                Confirm Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                minlength="8"
+                                required
+                                autocomplete="new-password"
+                                placeholder="Confirm your password"
+                                class="w-full px-4 py-3.5 rounded-xl border border-purple-100 bg-[#FCFBFF] outline-none focus:border-brand focus:ring-4 focus:ring-purple-100 transition"
+                            >
+                        </div>
+
+
+                        <!-- Terms -->
+                        <div class="flex items-start gap-3">
+
+                            <input
+                                type="checkbox"
+                                id="terms"
+                                required
+                                class="mt-1 w-4 h-4 accent-brand"
+                            >
+
+                            <label for="terms" class="text-sm text-slate-500">
+                                I agree to the terms and conditions.
+                            </label>
+
+                        </div>
+
+
+                        <!-- Message -->
+                        <p id="message"
+                           role="status"
+                           aria-live="polite"
+                           class="hidden text-sm rounded-xl p-3">
+                        </p>
+
+
+                        <!-- Submit Button -->
+                        <button
+                            type="submit"
+                            id="registerButton"
+                            class="w-full bg-brand hover:bg-violet-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-purple-200 transition duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                        >
+                            Create Account
+                        </button>
+
+                    </form>
+
+
+                    <!-- Login Link -->
+                    <div class="text-center mt-7 pt-6 border-t border-purple-50">
+
+                        <p class="text-sm text-slate-500">
+                            Already have an account?
+
+                            <a href="login.html"
+                               class="text-brand font-bold hover:underline">
+                                Login
+                            </a>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-purple-100 bg-white mt-8">
+        <div class="max-w-7xl mx-auto px-6 py-6 text-center">
+
+            <p class="text-xs text-slate-400">
+                SkillBridge AI © 2026. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- Registration Backend -->
+    <script>
+
+        const registerForm = document.getElementById("registerForm");
+        const message = document.getElementById("message");
+        const registerButton = document.getElementById("registerButton");
+
+
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className = "text-sm rounded-xl p-3";
+
+            if (type === "success") {
+                message.classList.add("bg-green-50", "text-green-700");
+            } else {
+                message.classList.add("bg-red-50", "text-red-700");
+            }
+
+        }
+
+
+        registerForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+
+            if (password.length < 8) {
+                showMessage("Password must be at least 8 characters long.", "error");
+                return;
+            }
+
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match.", "error");
+                return;
+            }
+
+
+            if (!document.getElementById("terms").checked) {
+                showMessage("Please accept the terms and conditions.", "error");
+                return;
+            }
+
+
+            registerButton.disabled = true;
+            registerButton.textContent = "Creating Account...";
+
+
+            try {
+
+                const response = await fetch("backend/register.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password
+                    })
+                });
+
+
+                const result = await response.json();
+
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Registration failed."
+                    );
+                }
+
+
+                showMessage(
+                    "Account created successfully! Redirecting to login...",
+                    "success"
+                );
+
+                registerForm.reset();
+
+                setTimeout(function() {
+                    window.location.href = "login.html";
+                }, 1500);
+
+
+            } catch (error) {
+
+                showMessage(
+                    error.message || "Something went wrong. Please try again.",
+                    "error"
+                );
+
+            } finally {
+
+                registerButton.disabled = false;
+                registerButton.textContent = "Create Account";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

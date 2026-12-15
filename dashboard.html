@@ -1,0 +1,1701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge AI | Student Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:Inter,sans-serif;background:#F8F9FC}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.sidebar-link{transition:.2s}
+.sidebar-link:hover,.sidebar-link.active{background:#F3EEFF;color:#7157E8}
+.sidebar-link.active{font-weight:700}
+.career-card,.module-card{transition:.2s}
+.career-card:hover,.module-card:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(80,60,140,.08)}
+.progress-fill{transition:width .4s ease}
+.stage-number{background:#F3EEFF;color:#7157E8}
+.task-checkbox{accent-color:#7157E8;width:17px;height:17px}
+button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:1023px){aside{display:none!important}main{margin-left:0!important}}
+</style>
+</head>
+
+<body class="text-slate-700">
+
+<script>
+if(sessionStorage.getItem("skillbridgeLoggedIn")!=="true"){
+    window.location.href="login.html";
+}
+</script>
+
+<div class="min-h-screen flex">
+
+<aside class="hidden lg:flex w-64 bg-white border-r border-gray-100 flex-col fixed inset-y-0 left-0 z-20">
+    <div class="p-6 border-b border-gray-100">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-[#7157E8] text-white flex items-center justify-center font-bold text-xl">S</div>
+            <div>
+                <h1 class="font-extrabold text-[#172F68]">SkillBridge AI</h1>
+                <p class="text-xs text-gray-400">Student Workspace</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-5 py-6">
+        <p class="text-xs uppercase tracking-wider font-bold text-gray-400 mb-4">Workspace</p>
+        <nav class="space-y-2">
+            <a href="#overview" class="sidebar-link active block rounded-xl px-4 py-3 text-sm">⌂ Overview</a>
+            <a href="#careers" class="sidebar-link block rounded-xl px-4 py-3 text-sm">✦ Career Matches</a>
+            <a href="#skills" class="sidebar-link block rounded-xl px-4 py-3 text-sm">◈ Skill Gap</a>
+            <a href="#careerReality" class="sidebar-link block rounded-xl px-4 py-3 text-sm">◎ Career Reality Check</a>
+            <a href="#roadmap" class="sidebar-link block rounded-xl px-4 py-3 text-sm">↗ Learning Roadmap</a>
+            <a href="#learningStudio" class="sidebar-link block rounded-xl px-4 py-3 text-sm">◉ Learning Studio</a>
+            <a href="#progress" class="sidebar-link block rounded-xl px-4 py-3 text-sm">✓ My Progress</a>
+            <a href="#resources" class="sidebar-link block rounded-xl px-4 py-3 text-sm">▤ Resources</a>
+        </nav>
+    </div>
+
+    <div class="mt-auto p-5">
+        <div class="bg-gradient-to-br from-[#F3EEFF] to-[#EFF7FF] rounded-2xl p-5">
+            <p class="font-bold text-[#172F68] text-sm">Keep growing ✨</p>
+            <p class="text-xs text-gray-500 mt-2 leading-relaxed">Small learning steps can help you build skills for your future.</p>
+            <a href="#roadmap" class="inline-block mt-4 text-xs font-bold text-[#7157E8]">View roadmap →</a>
+        </div>
+    </div>
+</aside>
+
+<main class="flex-1 lg:ml-64 min-w-0">
+
+<header class="bg-white border-b border-gray-100 px-5 md:px-8 py-4 flex items-center justify-between">
+    <div>
+        <p class="text-xs text-gray-400">Student Dashboard</p>
+        <h2 class="font-bold text-[#172F68] text-lg">My Career Workspace</h2>
+    </div>
+    <div class="flex items-center gap-3">
+        <a href="assessment.html" class="hidden sm:inline-block bg-[#F3EEFF] text-[#7157E8] px-4 py-2 rounded-xl text-sm font-semibold">Update Assessment</a>
+        <button id="logoutButton" class="text-sm text-gray-500 hover:text-red-500 font-medium">Logout</button>
+    </div>
+</header>
+
+<div id="loadingState" class="p-10 text-center">
+    <div class="w-10 h-10 border-4 border-purple-100 border-t-[#7157E8] rounded-full animate-spin mx-auto"></div>
+    <p class="text-sm text-gray-500 mt-4">Preparing your career workspace...</p>
+</div>
+
+<div id="emptyState" class="hidden p-6 md:p-12 max-w-3xl mx-auto">
+    <div class="bg-white rounded-[28px] border border-gray-100 p-8 md:p-12 text-center">
+        <div class="w-20 h-20 bg-[#F3EEFF] rounded-2xl flex items-center justify-center text-3xl mx-auto">✦</div>
+        <h2 class="text-2xl font-extrabold text-[#172F68] mt-6">Your career journey starts here</h2>
+        <p class="text-gray-500 leading-relaxed mt-4">Complete your career assessment to discover suggested career paths, skills to develop and your learning roadmap.</p>
+        <a href="assessment.html" class="inline-block mt-7 bg-[#7157E8] text-white px-7 py-3 rounded-xl font-semibold">Complete Assessment →</a>
+    </div>
+</div>
+
+<div id="dashboardContent" class="hidden p-5 md:p-8 max-w-7xl mx-auto">
+
+<section id="overview" class="mb-8">
+    <div class="rounded-[28px] bg-gradient-to-r from-[#F3EEFF] via-[#F8F7FF] to-[#EFF7FF] p-7 md:p-9">
+        <p class="text-[#7157E8] text-xs font-bold tracking-widest uppercase">YOUR PERSONAL CAREER SPACE</p>
+        <h1 id="welcomeHeading" class="text-3xl md:text-4xl font-extrabold text-[#172F68] mt-3">Welcome back!</h1>
+        <p class="text-gray-600 mt-4 max-w-2xl leading-relaxed">Explore career possibilities, identify skills to develop and follow a structured learning roadmap.</p>
+        <a href="#careers" class="inline-block mt-6 bg-[#7157E8] text-white px-6 py-3 rounded-xl text-sm font-semibold">Explore My Career Matches →</a>
+    </div>
+</section>
+
+<section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+    <div class="bg-white border border-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500">Career Interests</p>
+        <h3 id="interestCount" class="text-3xl font-extrabold text-[#172F68] mt-4">0</h3>
+        <p class="text-xs text-gray-400 mt-1">Selected areas</p>
+    </div>
+    <div class="bg-white border border-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500">Career Matches</p>
+        <h3 id="careerCount" class="text-3xl font-extrabold text-[#172F68] mt-4">0</h3>
+        <p class="text-xs text-gray-400 mt-1">Suggested career options</p>
+    </div>
+    <div class="bg-white border border-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500">Skills to Develop</p>
+        <h3 id="skillGapCount" class="text-3xl font-extrabold text-[#172F68] mt-4">0</h3>
+        <p class="text-xs text-gray-400 mt-1">For your top match</p>
+    </div>
+    <div class="bg-white border border-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500">Learning Progress</p>
+        <h3 id="summaryProgress" class="text-3xl font-extrabold text-[#172F68] mt-4">0%</h3>
+        <p class="text-xs text-gray-400 mt-1">Completed modules</p>
+    </div>
+</section>
+
+<section class="bg-white border border-gray-100 rounded-2xl p-6 mb-8">
+    <div class="flex justify-between items-center gap-5 mb-6">
+        <div>
+            <p class="text-xs uppercase tracking-wider font-bold text-[#7157E8]">Student Profile</p>
+            <h2 class="text-xl font-bold text-[#172F68] mt-2">About Me</h2>
+        </div>
+        <a href="assessment.html" class="text-sm font-semibold text-[#7157E8]">Edit profile →</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-[#FAF9FF] rounded-xl p-4"><p class="text-xs text-gray-400 font-bold uppercase">Education</p><p id="profileEducation" class="font-semibold text-[#172F68] mt-2">-</p></div>
+        <div class="bg-[#FAF9FF] rounded-xl p-4"><p class="text-xs text-gray-400 font-bold uppercase">Field of Study</p><p id="profileField" class="font-semibold text-[#172F68] mt-2">-</p></div>
+        <div class="bg-[#FAF9FF] rounded-xl p-4"><p class="text-xs text-gray-400 font-bold uppercase">Career Goal</p><p id="profileGoal" class="font-semibold text-[#172F68] mt-2">-</p></div>
+        <div class="bg-[#FAF9FF] rounded-xl p-4"><p class="text-xs text-gray-400 font-bold uppercase">Learning Time</p><p id="profilePace" class="font-semibold text-[#172F68] mt-2">-</p></div>
+        <div class="bg-[#FAF9FF] rounded-xl p-4 sm:col-span-2"><p class="text-xs text-gray-400 font-bold uppercase">Interests</p><div id="profileInterests" class="flex flex-wrap gap-2 mt-3"></div></div>
+        <div class="bg-[#FAF9FF] rounded-xl p-4 sm:col-span-2 lg:col-span-3"><p class="text-xs text-gray-400 font-bold uppercase">Current Skills</p><div id="profileSkills" class="flex flex-wrap gap-2 mt-3"></div></div>
+    </div>
+</section>
+
+<section class="mb-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-[#F1F5FF] p-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-[#7157E8]">Your signature profile</p>
+    <h2 class="mt-2 text-2xl font-extrabold text-[#172F68]">Career DNA</h2>
+    <p class="mt-2 text-sm text-gray-500">A snapshot of your interests, strengths and learning habits.</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-xl bg-white border p-5">
+            <div class="flex justify-between"><span class="text-sm font-bold">Career readiness</span><strong id="readinessValue" class="text-2xl text-[#7157E8]">0%</strong></div>
+            <div class="mt-3 h-2.5 rounded-full bg-gray-100 overflow-hidden"><div id="readinessBar" class="h-full rounded-full bg-[#7157E8]" style="width:0%"></div></div>
+            <p id="readinessNote" class="mt-3 text-xs text-gray-500">Complete your assessment to build your readiness snapshot.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-[#F3EEFF] p-4"><p class="text-xs text-purple-600">Interest areas</p><p id="dnaInterest" class="mt-2 text-sm font-bold">-</p></div>
+            <div class="rounded-xl bg-[#EFF7FF] p-4"><p class="text-xs text-blue-600">Current skills</p><p id="dnaSkills" class="mt-2 text-sm font-bold">-</p></div>
+            <div class="col-span-2 rounded-xl bg-[#EFFAF3] p-4"><p class="text-xs text-green-700">Your next focus</p><p id="dnaFocus" class="mt-2 text-sm font-bold">-</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="careers" class="mb-8">
+    <div class="flex flex-wrap justify-between items-end gap-4 mb-5">
+        <div>
+            <p class="text-xs uppercase tracking-wider font-bold text-[#7157E8]">Career Exploration</p>
+            <h2 class="text-2xl font-extrabold text-[#172F68] mt-2">Career Matches</h2>
+            <p class="text-sm text-gray-500 mt-2">Suggested careers based on your interests, skills and goal.</p>
+        </div>
+        <button id="refreshDashboard" class="bg-white border rounded-xl px-4 py-2 text-sm font-semibold text-[#7157E8]">↻ Refresh Data</button>
+    </div>
+    <div id="careerCards" class="grid lg:grid-cols-2 gap-5"></div>
+</section>
+
+<section id="skills" class="bg-white border border-gray-100 rounded-2xl p-6 mb-8">
+    <p class="text-xs uppercase tracking-wider font-bold text-[#7157E8]">Skill Analysis</p>
+    <h2 class="text-2xl font-extrabold text-[#172F68] mt-2">Your Skill Gap</h2>
+    <p class="text-sm text-gray-500 mt-2 mb-6">Skills you can focus on developing for your top career match.</p>
+    <div id="skillGapContent"></div>
+</section>
+
+<section id="careerReality" class="mb-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-[#F1F5FF] p-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-[#7157E8]">Make your next move clear</p>
+    <h2 class="mt-2 text-2xl font-extrabold text-[#172F68]">Career Reality Check</h2>
+    <p class="mt-2 text-sm text-gray-500">Understand your current skill coverage and your next practical step.</p>
+    <div id="careerRealityContent" class="grid gap-4 md:grid-cols-3 mt-6"></div>
+</section>
+
+<section id="roadmap" class="bg-white border border-gray-100 rounded-2xl p-6 mb-8">
+    <div class="mb-7">
+        <p class="text-xs uppercase tracking-wider font-bold text-[#7157E8]">Personalized Learning Plan</p>
+        <h2 class="text-2xl font-extrabold text-[#172F68] mt-2">Your Learning Roadmap</h2>
+        <p class="text-sm text-gray-500 mt-2">A structured path with estimated time, milestones and stage-wise progress.</p>
+    </div>
+    <div id="roadmapContent" class="space-y-5"></div>
+</section>
+
+<section id="learningStudio" class="bg-white border border-gray-100 rounded-2xl p-6 mb-8">
+    <div class="mb-6">
+        <p class="text-xs uppercase tracking-wider font-bold text-[#7157E8]">Learn · Practice · Apply</p>
+        <h2 class="text-2xl font-extrabold text-[#172F68] mt-2">Learning Studio</h2>
+        <p class="text-sm text-gray-500 mt-2">Complete the learning activities and practical milestones in order.</p>
+    </div>
+    <div id="learningModules" class="space-y-5"></div>
+</section>
+
+<section id="progress" class="bg-white border border-gray-100 rounded-2xl p-6 mb-8">
+    <div class="mb-6">
+        <p class="text-xs uppercase tracking-wider font-bold text-[#7157E8]">Consistency</p>
+        <h2 class="text-2xl font-extrabold text-[#172F68] mt-2">My Learning Progress</h2>
+    </div>
+    <div class="bg-gradient-to-r from-[#F3EEFF] to-[#EFF7FF] rounded-2xl p-6">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+            <div>
+                <p class="text-sm font-semibold text-gray-500">Overall Completion</p>
+                <p id="progressPercentage" class="text-4xl font-extrabold text-[#7157E8] mt-2">0%</p>
+                <p id="taskCount" class="text-sm text-gray-500 mt-2">0 of 0 tasks</p>
+            </div>
+            <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center text-3xl">📚</div>
+        </div>
+        <div class="w-full bg-white rounded-full h-3 mt-6 overflow-hidden">
+            <div id="progressBar" class="progress-fill bg-[#7157E8] h-3 rounded-full" style="width:0%"></div>
+        </div>
+        <p id="progressMessage" class="text-sm text-gray-600 mt-4">Start learning and complete your first task!</p>
+        <p id="syncMessage" class="text-xs text-gray-400 mt-2">Progress will sync with your account.</p>
+    </div>
+</section>
+
+<section id="resources" class="mb-8">
+    <div class="mb-5">
+        <p class="text-xs uppercase tracking-wider font-bold text-[#7157E8]">Learning Library</p>
+        <h2 class="text-2xl font-extrabold text-[#172F68] mt-2">Free Learning Resources</h2>
+        <p class="text-sm text-gray-500 mt-2">Explore useful resources selected for your career path.</p>
+    </div>
+    <div id="resourceCards" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+</section>
+
+<section class="bg-[#F3EEFF] rounded-2xl p-5 mb-8">
+    <p class="text-sm text-[#5D4A9C] leading-relaxed"><strong>Note:</strong> Career recommendations are generated through rule-based matching using your assessment answers. They are exploratory suggestions, not a guarantee of career suitability.</p>
+</section>
+
+<footer class="text-center py-6 text-sm text-gray-400">SkillBridge AI · Discover Your Path. Build Your Future.</footer>
+</div>
+</main>
+</div>
+
+<script>
+// ==========================================
+// 1. GLOBAL VARIABLES AND HELPERS
+// ==========================================
+
+let assessment=null;
+let studentInterests=[];
+let studentSkills=[];
+let studentGoal="";
+let careerData=[];
+let resourceData=[];
+let careerMatches=[];
+let currentPlan=null;
+let learningTasks=[];
+let savedProgress={};
+let progressLoadingFailed=false;
+let savingTasks=new Set();
+
+const $=id=>document.getElementById(id);
+
+function normalize(value){
+    return String(value??"").trim().toLowerCase()
+        .replace(/&/g,"and")
+        .replace(/[^a-z0-9]+/g," ")
+        .trim();
+}
+
+function toArray(value){
+    if(Array.isArray(value)) return value;
+
+    if(typeof value==="string"){
+        try{
+            const parsed=JSON.parse(value);
+            if(Array.isArray(parsed)) return parsed;
+        }catch(error){}
+
+        return value.trim()
+            ?value.split(",").map(x=>x.trim()).filter(Boolean)
+            :[];
+    }
+
+    return [];
+}
+
+function getSkillName(skill){
+    if(typeof skill==="string") return skill;
+
+    if(skill&&typeof skill==="object"){
+        return skill.name||skill.skill_name||skill.title||"";
+    }
+
+    return "";
+}
+
+function skillMatches(a,b){
+    const aliases={
+        "js":"javascript",
+        "python programming":"python",
+        "microsoft office":"excel",
+        "ms office":"excel",
+        "html css":"html and css",
+        "ui ux":"ui ux design"
+    };
+
+    const first=aliases[normalize(a)]||normalize(a);
+    const second=aliases[normalize(b)]||normalize(b);
+
+    return first===second;
+}
+
+function makeElement(tag,className,text){
+    const element=document.createElement(tag);
+
+    if(className) element.className=className;
+    if(text!==undefined) element.textContent=text;
+
+    return element;
+}
+
+function showMessage(container,message){
+    container.replaceChildren();
+
+    container.appendChild(
+        makeElement(
+            "div",
+            "bg-[#FAF9FF] border border-gray-100 rounded-2xl p-6 text-sm text-gray-500",
+            message
+        )
+    );
+}
+
+function createTag(container,item){
+    container.appendChild(
+        makeElement(
+            "span",
+            "bg-white border border-purple-100 text-[#7157E8] rounded-full px-3 py-2 text-xs font-semibold",
+            item
+        )
+    );
+}
+
+function safeLink(url){
+    try{
+        const parsed=new URL(url);
+
+        return ["https:","http:"].includes(parsed.protocol)
+            ?parsed.href
+            :null;
+    }catch(error){
+        return null;
+    }
+}
+
+async function fetchJSON(url,options={}){
+    const response=await fetch(url,{
+        credentials:"same-origin",
+        cache:"no-store",
+        ...options
+    });
+
+    let result;
+
+    try{
+        result=await response.json();
+    }catch(error){
+        throw new Error("The server returned an invalid response.");
+    }
+
+    if(response.status===401){
+        sessionStorage.removeItem("skillbridgeLoggedIn");
+        window.location.href="login.html";
+        throw new Error("Your session has expired.");
+    }
+
+    if(!response.ok||result.success===false){
+        throw new Error(result.message||"Request failed.");
+    }
+
+    return result;
+}
+
+// ==========================================
+// 2. LOGOUT
+// ==========================================
+
+$("logoutButton").addEventListener("click",async function(){
+    this.disabled=true;
+    this.textContent="Logging out...";
+
+    try{
+        await fetch("backend/logout.php",{
+            method:"POST",
+            credentials:"same-origin"
+        });
+    }catch(error){
+        console.error(error);
+    }
+
+    sessionStorage.removeItem("skillbridgeLoggedIn");
+    sessionStorage.removeItem("skillbridgeUserEmail");
+    sessionStorage.removeItem("skillbridgeAssessment");
+    sessionStorage.removeItem("skillbridgeUserName");
+
+    window.location.href="login.html";
+});
+
+// ==========================================
+// 3. LOAD ASSESSMENT FROM DATABASE
+// ==========================================
+
+async function loadAssessment(){
+    const result=await fetchJSON("backend/get_assessment.php");
+
+    if(!result.assessment){
+        assessment=null;
+        return false;
+    }
+
+    const data=result.assessment;
+
+    assessment={
+        ...data,
+        studentName:
+            sessionStorage.getItem("skillbridgeUserName")||"Student",
+        studyField:data.field||"",
+        currentSkills:toArray(data.skills||data.current_skills),
+        careerGoal:data.goal||"",
+        learningHours:data.pace||""
+    };
+
+    sessionStorage.setItem(
+        "skillbridgeAssessment",
+        JSON.stringify(assessment)
+    );
+
+    return true;
+}
+
+function initializeAssessment(){
+    if(!assessment){
+        return false;
+    }
+
+    studentInterests=toArray(
+        assessment.interests||assessment.interest
+    );
+
+    studentSkills=toArray(
+        assessment.skills||
+        assessment.currentSkills||
+        assessment.current_skills
+    ).map(getSkillName).filter(Boolean);
+
+    studentGoal=assessment.goal||assessment.careerGoal||"";
+
+    const name=
+        assessment.studentName||
+        assessment.name||
+        sessionStorage.getItem("skillbridgeUserName")||
+        "Student";
+
+    $("welcomeHeading").textContent="Welcome back, "+name+"!";
+    $("profileEducation").textContent=assessment.education||"Not provided";
+    $("profileField").textContent=assessment.field||assessment.studyField||"Not provided";
+    $("profileGoal").textContent=studentGoal||"Not provided";
+    $("profilePace").textContent=assessment.pace||assessment.learningHours||"Not provided";
+    $("interestCount").textContent=studentInterests.length;
+
+    const interestBox=$("profileInterests");
+    const skillBox=$("profileSkills");
+
+    interestBox.replaceChildren();
+    skillBox.replaceChildren();
+
+    if(studentInterests.length){
+        studentInterests.forEach(item=>createTag(interestBox,item));
+    }else{
+        interestBox.textContent="No interests selected";
+    }
+
+    if(studentSkills.length){
+        studentSkills.forEach(item=>createTag(skillBox,item));
+    }else{
+        skillBox.textContent="No current skills added";
+    }
+
+    return true;
+}
+
+// ==========================================
+// 4. LOAD CAREERS AND RESOURCES FROM MYSQL
+// ==========================================
+
+function normalizeCareer(career){
+    const rawSkills=toArray(
+        career.skills||
+        career.skillDetails||
+        career.skill_details
+    );
+
+    const skills=rawSkills
+        .map(item=>{
+            if(typeof item==="string") return item;
+
+            return item.name||
+                item.skill_name||
+                item.title||
+                "";
+        })
+        .filter(Boolean);
+
+    return {
+        id:career.id,
+        name:career.name||career.title||career.career_name||"Career",
+        interest:career.interest||career.category||career.field||"General",
+        description:career.description||"Explore the skills required for this career.",
+        skills:[...new Set(skills)],
+        goals:toArray(career.goals)
+    };
+}
+
+function normalizeResource(resource){
+    return {
+        id:resource.id,
+        name:resource.title||resource.name||"Learning Resource",
+        category:resource.category||"General",
+        url:resource.url||resource.link||"",
+        description:resource.description||"Explore this learning resource."
+    };
+}
+
+async function loadCareerData(){
+    const result=await fetchJSON("backend/get_careers.php");
+
+    const list=Array.isArray(result.careers)
+        ?result.careers
+        :[];
+
+    careerData=list
+        .map(normalizeCareer)
+        .filter(career=>career.name&&career.skills.length);
+}
+
+async function loadResourceData(){
+    const result=await fetchJSON("backend/get_resources.php");
+
+    const list=Array.isArray(result.resources)
+        ?result.resources
+        :[];
+
+    resourceData=list
+        .map(normalizeResource)
+        .filter(resource=>resource.name&&safeLink(resource.url));
+}
+
+// ==========================================
+// 5. RULE-BASED CAREER MATCHING
+// ==========================================
+
+function calculateCareerMatches(){
+    return careerData.map(career=>{
+        const required=career.skills||[];
+
+        const matchedSkills=required.filter(skill=>
+            studentSkills.some(studentSkill=>
+                skillMatches(skill,studentSkill)
+            )
+        );
+
+        const interestMatched=studentInterests.some(interest=>
+            normalize(interest)===normalize(career.interest)
+        );
+
+        const careerText=normalize(
+            career.name+" "+career.interest+" "+career.description
+        );
+
+        const goalWords=normalize(studentGoal)
+            .split(" ")
+            .filter(word=>word.length>3);
+
+        const goalMatched=goalWords.some(word=>
+            careerText.includes(word)
+        );
+
+        let score=0;
+
+        if(interestMatched) score+=60;
+
+        if(required.length){
+            score+=Math.round(
+                matchedSkills.length/required.length*35
+            );
+        }
+
+        if(goalMatched) score+=5;
+
+        return {
+            ...career,
+            score:Math.min(score,100),
+            matchedSkills,
+            missingSkills:required.filter(skill=>
+                !studentSkills.some(studentSkill=>
+                    skillMatches(skill,studentSkill)
+                )
+            )
+        };
+    })
+    .filter(career=>career.score>0)
+    .sort((a,b)=>b.score-a.score);
+}
+
+function getCareerIcon(interest){
+    const value=normalize(interest);
+
+    if(value.includes("program")||value.includes("software")) return "💻";
+    if(value.includes("web")) return "🌐";
+    if(value.includes("design")) return "🎨";
+    if(value.includes("data")) return "📊";
+    if(value.includes("cyber")) return "🔐";
+    if(value.includes("business")) return "📈";
+
+    return "✦";
+}
+
+// ==========================================
+// 6. CAREER CARDS
+// ==========================================
+
+function renderCareerCards(){
+    careerMatches=calculateCareerMatches();
+
+    const container=$("careerCards");
+    container.replaceChildren();
+
+    $("careerCount").textContent=careerMatches.length;
+
+    if(!careerMatches.length){
+        showMessage(
+            container,
+            careerData.length
+                ?"No matching careers were found. Update your assessment interests or skills to explore more options."
+                :"No careers are currently available in the database. Ask the administrator to add career records."
+        );
+        return;
+    }
+
+    careerMatches.forEach((career,index)=>{
+        const card=makeElement(
+            "div",
+            "career-card bg-white border border-gray-100 rounded-2xl p-6"
+        );
+
+        const header=makeElement("div","flex justify-between gap-4");
+        const left=makeElement("div","flex gap-4");
+
+        const icon=makeElement(
+            "div",
+            "w-14 h-14 rounded-2xl bg-[#F3EEFF] flex items-center justify-center text-2xl flex-shrink-0",
+            getCareerIcon(career.interest)
+        );
+
+        const titleArea=makeElement("div");
+
+        titleArea.append(
+            makeElement("h3","font-bold text-lg text-[#172F68]",career.name),
+            makeElement("p","text-sm text-gray-500 mt-2",career.description)
+        );
+
+        left.append(icon,titleArea);
+
+        header.append(
+            left,
+            makeElement(
+                "div",
+                "bg-[#EFFAF3] text-green-700 rounded-xl px-3 py-2 text-xs font-bold h-fit flex-shrink-0",
+                career.score+"% match"
+            )
+        );
+
+        const barWrap=makeElement(
+            "div",
+            "w-full bg-gray-100 rounded-full h-2 mt-6 overflow-hidden"
+        );
+
+        const bar=makeElement("div","bg-[#7157E8] h-2 rounded-full");
+        bar.style.width=career.score+"%";
+        barWrap.appendChild(bar);
+
+        const tags=makeElement("div","flex flex-wrap gap-2 mt-3");
+
+        career.skills.forEach(skill=>{
+            const has=career.matchedSkills.some(item=>
+                skillMatches(item,skill)
+            );
+
+            tags.appendChild(
+                makeElement(
+                    "span",
+                    "rounded-full px-3 py-2 text-xs font-semibold "+
+                    (has
+                        ?"bg-[#EFFAF3] text-green-700"
+                        :"bg-[#FFF3EC] text-orange-700"),
+                    (has?"✓ ":"+ ")+skill
+                )
+            );
+        });
+
+        card.append(
+            header,
+            barWrap,
+            makeElement("p","text-xs font-bold uppercase text-gray-400 mt-5","Required skills"),
+            tags
+        );
+
+        if(index===0){
+            card.appendChild(
+                makeElement(
+                    "p",
+                    "inline-block bg-[#F3EEFF] text-[#7157E8] text-xs font-bold rounded-full px-3 py-2 mt-4",
+                    "Top Suggested Match"
+                )
+            );
+        }
+
+        container.appendChild(card);
+    });
+}
+
+// ==========================================
+// 7. SKILL GAP
+// ==========================================
+
+function renderSkillGap(){
+    const container=$("skillGapContent");
+    container.replaceChildren();
+
+    const top=careerMatches[0];
+
+    if(!top){
+        $("skillGapCount").textContent="0";
+        showMessage(container,"Your skill gap analysis will appear here when a career match is available.");
+        return;
+    }
+
+    $("skillGapCount").textContent=top.missingSkills.length;
+
+    const heading=makeElement(
+        "div",
+        "bg-[#F3EEFF] rounded-xl p-5 mb-5"
+    );
+
+    heading.append(
+        makeElement("h3","font-bold text-[#172F68]","Skill gap for "+top.name),
+        makeElement("p","text-sm text-gray-500 mt-2","Your selected skills compared with the skills required for this career.")
+    );
+
+    container.appendChild(heading);
+
+    container.appendChild(
+        makeElement("h4","font-bold text-green-700 text-sm mb-3","Skills you already selected")
+    );
+
+    const have=makeElement("div","flex flex-wrap gap-3 mb-6");
+
+    if(!top.matchedSkills.length){
+        have.textContent="No matching skills selected yet.";
+    }else{
+        top.matchedSkills.forEach(skill=>{
+            have.appendChild(
+                makeElement(
+                    "span",
+                    "bg-[#EFFAF3] text-green-700 rounded-xl px-4 py-3 text-sm font-semibold",
+                    "✓ "+skill
+                )
+            );
+        });
+    }
+
+    container.appendChild(have);
+
+    container.appendChild(
+        makeElement("h4","font-bold text-orange-700 text-sm mb-3","Skills to develop")
+    );
+
+    const missing=makeElement("div","grid sm:grid-cols-2 gap-4");
+
+    if(!top.missingSkills.length){
+        missing.textContent="You have selected all the listed skills. Continue practicing and building projects.";
+    }else{
+        top.missingSkills.forEach(skill=>{
+            const box=makeElement(
+                "div",
+                "bg-[#FFF8F3] border border-orange-100 rounded-xl p-4"
+            );
+
+            box.append(
+                makeElement("p","font-semibold text-[#172F68]",skill),
+                makeElement("p","text-xs text-gray-500 mt-2","Add this skill to your learning plan.")
+            );
+
+            missing.appendChild(box);
+        });
+    }
+
+    container.appendChild(missing);
+}
+
+// ==========================================
+// 8. PROJECT MILESTONE
+// ==========================================
+
+function getBeginnerProject(career){
+    const name=normalize(career.name);
+
+    if(name.includes("software")||name.includes("program")){
+        return {
+            title:"Student Management Application",
+            description:"Create a beginner-friendly application to manage student records.",
+            deliverable:"A working application with add, view, update and delete features."
+        };
+    }
+
+    if(name.includes("data")){
+        return {
+            title:"Student Performance Analysis",
+            description:"Analyze a sample student dataset and create useful charts.",
+            deliverable:"A spreadsheet or notebook with charts and a short report."
+        };
+    }
+
+    if(name.includes("designer")||name.includes("design")){
+        return {
+            title:"Student App UI Concept",
+            description:"Design connected screens for a student learning application.",
+            deliverable:"A Figma prototype with connected screens."
+        };
+    }
+
+    if(name.includes("cyber")){
+        return {
+            title:"Cyber Safety Awareness Project",
+            description:"Prepare an educational guide about digital security and account protection.",
+            deliverable:"A security awareness checklist or presentation."
+        };
+    }
+
+    if(name.includes("business")){
+        return {
+            title:"Small Business Case Study",
+            description:"Prepare a customer profile, competitor comparison and business report.",
+            deliverable:"A short business case study with recommendations."
+        };
+    }
+
+    return {
+        title:"Career Portfolio Project",
+        description:"Build a small practical project related to your selected career.",
+        deliverable:"A documented project demonstrating your skills."
+    };
+}
+
+function renderCareerRealityCheck(){
+    const container=$("careerRealityContent");
+    container.replaceChildren();
+
+    const top=careerMatches[0];
+
+    if(!top){
+        showMessage(container,"Complete your assessment to generate your career reality check.");
+        return;
+    }
+
+    const total=top.skills.length;
+    const have=top.matchedSkills.length;
+    const coverage=total?Math.round(have/total*100):0;
+    const project=getBeginnerProject(top);
+
+    const cards=[
+        {
+            heading:"Your top career match",
+            title:top.name,
+            description:top.score+"% profile match based on your assessment."
+        },
+        {
+            heading:"Your skill coverage",
+            title:coverage+"%",
+            description:have+" of "+total+" required skills selected."
+        },
+        {
+            heading:"Your practical milestone",
+            title:project.title,
+            description:project.description
+        }
+    ];
+
+    cards.forEach(item=>{
+        const card=makeElement(
+            "div",
+            "rounded-xl border border-gray-100 bg-white p-5"
+        );
+
+        card.append(
+            makeElement("p","text-xs font-bold uppercase tracking-wide text-[#7157E8]",item.heading),
+            makeElement("h3","mt-3 text-lg font-extrabold text-[#172F68]",item.title),
+            makeElement("p","mt-2 text-sm leading-6 text-gray-500",item.description)
+        );
+
+        container.appendChild(card);
+    });
+}
+
+// ==========================================
+// 9. PERSONALIZED ROADMAP
+// ==========================================
+
+function getLearningPlan(career){
+    const skills=career.skills.length
+        ?career.skills
+        :["Career Fundamentals","Problem Solving","Practical Skills"];
+
+    const first=skills.slice(0,Math.max(1,Math.ceil(skills.length/3)));
+    const second=skills.slice(first.length,Math.max(first.length+1,Math.ceil(skills.length*2/3)));
+    const third=skills.slice(first.length+second.length);
+
+    const project=getBeginnerProject(career);
+
+    return {
+        stages:[
+            {
+                title:"Foundation and Career Understanding",
+                duration:"2 weeks",
+                hours:8,
+                objective:"Understand your career path and build a strong foundation.",
+                modules:[
+                    "Understand the role of a "+career.name,
+                    "Explore the basic concepts of "+career.interest,
+                    "Learn the fundamentals of "+(first[0]||career.skills[0]||"your career")
+                ]
+            },
+            {
+                title:"Core Skill Development",
+                duration:"3 weeks",
+                hours:12,
+                objective:"Develop the technical and practical skills required for your career.",
+                modules:[
+                    "Learn "+(first.join(", ")||"career fundamentals"),
+                    "Practice "+(second.join(", ")||"your core skills"),
+                    "Complete guided exercises and practice activities"
+                ]
+            },
+            {
+                title:"Practical Application",
+                duration:"2 weeks",
+                hours:12,
+                objective:"Apply your learning through a practical project.",
+                modules:[
+                    "Plan your "+project.title,
+                    "Develop and practice "+(third.join(", ")||"your selected skills"),
+                    "Complete and document your practical project"
+                ]
+            },
+            {
+                title:"Portfolio and Career Preparation",
+                duration:"1 week",
+                hours:5,
+                objective:"Organize your work and prepare for future opportunities.",
+                modules:[
+                    "Document your completed project",
+                    "Prepare a beginner CV and portfolio",
+                    "Practice explaining your skills and project"
+                ]
+            }
+        ]
+    };
+}
+
+// ==========================================
+// 10. RESOURCE MATCHING
+// ==========================================
+
+function getCareerResources(career){
+    const category=normalize(career.interest);
+    const name=normalize(career.name);
+
+    const matches=resourceData.filter(resource=>{
+        const resourceCategory=normalize(resource.category);
+
+        return resourceCategory===category||
+            resourceCategory.includes(category)||
+            category.includes(resourceCategory)||
+            (name.includes("software")&&resourceCategory.includes("program"))||
+            (name.includes("web")&&resourceCategory.includes("web"))||
+            (name.includes("data")&&resourceCategory.includes("data"))||
+            (name.includes("cyber")&&resourceCategory.includes("cyber"))||
+            (name.includes("design")&&resourceCategory.includes("design"))||
+            (name.includes("business")&&resourceCategory.includes("business"));
+    });
+
+    return matches;
+}
+
+// ==========================================
+// 11. PROGRESS STORAGE AND DATABASE SYNC
+// ==========================================
+
+function getProgressStorageKey(){
+    const email=sessionStorage.getItem("skillbridgeUserEmail")||"student";
+
+    return "skillbridgeProgress_"+email.toLowerCase();
+}
+
+function getCompletedKeys(){
+    return Object.keys(savedProgress).filter(
+        key=>savedProgress[key]==="completed"
+    );
+}
+
+function saveLocalProgress(){
+    localStorage.setItem(
+        getProgressStorageKey(),
+        JSON.stringify(getCompletedKeys())
+    );
+}
+
+function loadCachedProgress(){
+    const cached=JSON.parse(
+        localStorage.getItem(getProgressStorageKey())||"[]"
+    );
+
+    if(Array.isArray(cached)){
+        cached.forEach(key=>{
+            savedProgress[key]="completed";
+        });
+    }
+}
+
+async function loadLearningProgress(){
+    const sync=$("syncMessage");
+
+    loadCachedProgress();
+
+    try{
+        const result=await fetchJSON(
+            "backend/get_learning_progress.php"
+        );
+
+        const completedKeys=[];
+
+        if(Array.isArray(result.completed)){
+            result.completed.forEach(item=>{
+                if(typeof item==="string"){
+                    completedKeys.push(item);
+                }else if(item&&item.task_key&&
+                    (item.status==="completed"||item.completed===true)){
+                    completedKeys.push(item.task_key);
+                }
+            });
+        }
+
+        if(Array.isArray(result.progress)){
+            result.progress.forEach(item=>{
+                if(item&&item.task_key&&
+                    (item.status==="completed"||item.completed===true)){
+                    completedKeys.push(item.task_key);
+                }
+            });
+        }
+
+        // Replace browser cache with the database records.
+        savedProgress={};
+
+        completedKeys.forEach(key=>{
+            savedProgress[key]="completed";
+        });
+
+        saveLocalProgress();
+
+        progressLoadingFailed=false;
+        sync.textContent="✓ Your learning progress is synced with your account.";
+
+    }catch(error){
+        console.error("Progress loading error:",error);
+
+        progressLoadingFailed=true;
+
+        sync.textContent="Showing locally saved progress. Server synchronization needs checking.";
+    }
+}
+
+async function saveLearningProgress(taskKey,status){
+    const career=careerMatches[0];
+
+    if(!career) return false;
+
+    try{
+        await fetchJSON("backend/save_learning_progress.php",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                career_title:career.name,
+                task_key:taskKey,
+                status:status
+            })
+        });
+
+        $("syncMessage").textContent="✓ Progress saved successfully.";
+        return true;
+
+    }catch(error){
+        console.error("Progress saving error:",error);
+
+        $("syncMessage").textContent=
+            "Unable to save progress to your account. Please try again.";
+
+        return false;
+    }
+}
+
+// ==========================================
+// 12. TASKS AND ROADMAP GENERATION
+// ==========================================
+
+function createCareerKey(career){
+    return String(career.id||career.name)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g,"_")
+        .replace(/^_+|_+$/g,"");
+}
+
+function buildLearningTasks(career){
+    const plan=getLearningPlan(career);
+    const careerKey=createCareerKey(career);
+    const tasks=[];
+
+    plan.stages.forEach((stage,stageIndex)=>{
+        stage.modules.forEach((module,moduleIndex)=>{
+            tasks.push({
+                key:careerKey+"_stage_"+(stageIndex+1)+"_task_"+(moduleIndex+1),
+                stage:stage.title,
+                stageIndex,
+                title:module,
+                description:stage.objective,
+                hours:(stage.hours/stage.modules.length).toFixed(1),
+                career:career.name
+            });
+        });
+    });
+
+    return tasks;
+}
+
+function renderRoadmap(){
+    const container=$("roadmapContent");
+    container.replaceChildren();
+
+    const career=careerMatches[0];
+
+    if(!career){
+        showMessage(container,"Your personalized roadmap will appear here after a career match is found.");
+        return;
+    }
+
+    currentPlan=getLearningPlan(career);
+
+    const project=getBeginnerProject(career);
+
+    const totalHours=currentPlan.stages.reduce(
+        (sum,stage)=>sum+stage.hours,0
+    );
+
+    const summary=makeElement(
+        "div",
+        "bg-gradient-to-r from-[#F3EEFF] to-[#EFF7FF] rounded-2xl p-5 mb-5"
+    );
+
+    summary.append(
+        makeElement("p","text-xs uppercase font-bold tracking-wider text-[#7157E8]","YOUR ROADMAP OVERVIEW"),
+        makeElement("h3","text-xl font-extrabold text-[#172F68] mt-2",career.name+" Learning Path"),
+        makeElement("p","text-sm text-gray-600 mt-2","4 learning stages · "+totalHours+" estimated learning hours · 8 weeks suggested timeline")
+    );
+
+    container.appendChild(summary);
+
+    currentPlan.stages.forEach((stage,index)=>{
+        const keys=learningTasks
+            .filter(task=>task.stageIndex===index)
+            .map(task=>task.key);
+
+        const completed=keys.filter(
+            key=>savedProgress[key]==="completed"
+        ).length;
+
+        const percent=keys.length
+            ?Math.round(completed/keys.length*100)
+            :0;
+
+        const card=makeElement("div","flex gap-4 items-start");
+
+        const number=makeElement(
+            "div",
+            "stage-number w-12 h-12 rounded-2xl flex items-center justify-center font-bold flex-shrink-0",
+            "0"+(index+1)
+        );
+
+        const content=makeElement(
+            "div",
+            "flex-1 bg-[#FAF9FF] border border-gray-100 rounded-2xl p-5"
+        );
+
+        const top=makeElement("div","flex flex-wrap justify-between gap-3");
+
+        top.append(
+            makeElement("p","font-bold text-[#7157E8] uppercase text-xs tracking-wider","STAGE "+(index+1)),
+            makeElement("span","text-xs text-gray-500 font-semibold",stage.duration+" · "+stage.hours+" hours")
+        );
+
+        const progressLine=makeElement(
+            "div",
+            "mt-4 flex justify-between text-xs font-semibold text-gray-500"
+        );
+
+        progressLine.append(
+            makeElement("span","","Stage completion"),
+            makeElement("span","text-[#7157E8]",percent+"%")
+        );
+
+        const barWrap=makeElement(
+            "div",
+            "w-full bg-gray-200 rounded-full h-2 mt-2 overflow-hidden"
+        );
+
+        const bar=makeElement("div","bg-[#7157E8] h-2 rounded-full progress-fill");
+        bar.style.width=percent+"%";
+        barWrap.appendChild(bar);
+
+        content.append(
+            top,
+            makeElement("h3","text-lg font-bold text-[#172F68] mt-3",stage.title),
+            makeElement("p","text-sm text-gray-500 mt-2",stage.objective),
+            progressLine,
+            barWrap
+        );
+
+        const modules=makeElement("div","flex flex-wrap gap-2 mt-4");
+
+        stage.modules.forEach(module=>{
+            modules.appendChild(
+                makeElement(
+                    "span",
+                    "bg-white border border-purple-100 rounded-full px-3 py-2 text-xs text-[#7157E8] font-semibold",
+                    module
+                )
+            );
+        });
+
+        content.appendChild(modules);
+
+        if(index===2){
+            const milestone=makeElement(
+                "div",
+                "mt-4 bg-[#EFFAF3] border border-green-100 rounded-xl p-4"
+            );
+
+            milestone.append(
+                makeElement("p","text-xs font-bold uppercase text-green-700","Practical project milestone"),
+                makeElement("p","font-bold text-[#172F68] mt-2",project.title),
+                makeElement("p","text-xs text-gray-600 mt-2",project.deliverable)
+            );
+
+            content.appendChild(milestone);
+        }
+
+        card.append(number,content);
+        container.appendChild(card);
+    });
+}
+
+// ==========================================
+// 13. LEARNING STUDIO
+// ==========================================
+
+function renderLearningStudio(){
+    const container=$("learningModules");
+    container.replaceChildren();
+
+    const career=careerMatches[0];
+
+    if(!career){
+        showMessage(container,"Complete your assessment to unlock your personalized learning modules.");
+        return;
+    }
+
+    const plan=currentPlan||getLearningPlan(career);
+    const resource=getCareerResources(career)[0];
+    const resourceUrl=resource?safeLink(resource.url):null;
+
+    plan.stages.forEach((stage,stageIndex)=>{
+        const stageTasks=learningTasks.filter(
+            task=>task.stageIndex===stageIndex
+        );
+
+        const completed=stageTasks.filter(
+            task=>savedProgress[task.key]==="completed"
+        ).length;
+
+        const percent=stageTasks.length
+            ?Math.round(completed/stageTasks.length*100)
+            :0;
+
+        const stageBox=makeElement(
+            "div",
+            "border border-gray-100 rounded-2xl overflow-hidden"
+        );
+
+        const header=makeElement(
+            "div",
+            "bg-gradient-to-r from-[#F3EEFF] to-[#EFF7FF] p-5"
+        );
+
+        const headerTop=makeElement(
+            "div",
+            "flex justify-between items-center gap-3"
+        );
+
+        headerTop.append(
+            makeElement("p","text-xs font-bold uppercase tracking-wider text-[#7157E8]","STAGE "+(stageIndex+1)),
+            makeElement("span","text-xs font-bold text-[#7157E8]",percent+"% complete")
+        );
+
+        header.append(
+            headerTop,
+            makeElement("h3","font-extrabold text-[#172F68] text-lg mt-2",stage.title),
+            makeElement("p","text-sm text-gray-500 mt-2",stage.objective)
+        );
+
+        const taskList=makeElement("div","p-4 space-y-3");
+
+        stageTasks.forEach(task=>{
+            const isCompleted=savedProgress[task.key]==="completed";
+            const isSaving=savingTasks.has(task.key);
+
+            const row=makeElement(
+                "label",
+                "module-card flex gap-4 items-start bg-white border border-gray-100 rounded-xl p-4 cursor-pointer"
+            );
+
+            const checkbox=document.createElement("input");
+            checkbox.type="checkbox";
+            checkbox.className="task-checkbox mt-1";
+            checkbox.checked=isCompleted;
+            checkbox.disabled=isSaving;
+
+            const details=makeElement("div","flex-1 min-w-0");
+
+            details.append(
+                makeElement("p","font-semibold text-[#172F68]",task.title),
+                makeElement("p","text-xs text-gray-500 mt-2 leading-relaxed",task.description),
+                makeElement("p","text-xs font-semibold text-[#7157E8] mt-3",task.hours+" estimated learning hours"),
+                makeElement(
+                    "p",
+                    "task-status text-xs font-semibold mt-2 "+(isCompleted?"text-green-600":"text-gray-400"),
+                    isCompleted?"✓ Completed":"Learning activity"
+                )
+            );
+
+            checkbox.addEventListener("change",async function(){
+                const previous=savedProgress[task.key]||"not_started";
+                const next=checkbox.checked?"completed":"not_started";
+
+                checkbox.disabled=true;
+                savingTasks.add(task.key);
+
+                savedProgress[task.key]=next;
+                saveLocalProgress();
+
+                updateProgress();
+                renderRoadmap();
+
+                const success=await saveLearningProgress(task.key,next);
+
+                savingTasks.delete(task.key);
+
+                if(!success){
+                    savedProgress[task.key]=previous;
+                    saveLocalProgress();
+
+                    alert("Progress could not be saved to your account. Your previous progress has been restored.");
+                }
+
+                renderRoadmap();
+                renderLearningStudio();
+                updateProgress();
+            });
+
+            row.append(checkbox,details);
+            taskList.appendChild(row);
+        });
+
+        if(resource&&resourceUrl){
+            const resourceBox=makeElement(
+                "div",
+                "mx-4 mb-4 bg-[#F8F7FF] rounded-xl p-4"
+            );
+
+            resourceBox.append(
+                makeElement("p","text-xs font-bold text-[#7157E8] uppercase","Suggested learning resource"),
+                makeElement("p","text-sm font-semibold text-[#172F68] mt-2",resource.name),
+                makeElement("p","text-xs text-gray-500 mt-1",resource.description)
+            );
+
+            const link=makeElement(
+                "a",
+                "inline-block mt-3 text-xs font-bold text-[#7157E8]",
+                "Open learning resource →"
+            );
+
+            link.href=resourceUrl;
+            link.target="_blank";
+            link.rel="noopener noreferrer";
+
+            resourceBox.appendChild(link);
+            stageBox.append(header,taskList,resourceBox);
+        }else{
+            stageBox.append(header,taskList);
+        }
+
+        container.appendChild(stageBox);
+    });
+}
+
+// ==========================================
+// 14. OVERALL PROGRESS
+// ==========================================
+
+function updateProgress(){
+    const total=learningTasks.length;
+
+    const completed=learningTasks.filter(
+        task=>savedProgress[task.key]==="completed"
+    ).length;
+
+    const percentage=total
+        ?Math.round(completed/total*100)
+        :0;
+
+    $("progressPercentage").textContent=percentage+"%";
+    $("progressBar").style.width=percentage+"%";
+    $("taskCount").textContent=completed+" of "+total+" tasks completed";
+    $("summaryProgress").textContent=percentage+"%";
+
+    let message="Start with the first learning activity and build your skills step by step.";
+
+    if(percentage===100){
+        message="Excellent! You have completed all your learning modules. Now present your project and portfolio.";
+    }else if(percentage>=50){
+        message="Great progress! You are moving steadily toward your career goals.";
+    }else if(percentage>0){
+        message="Good start! Keep completing your learning modules consistently.";
+    }
+
+    $("progressMessage").textContent=message;
+}
+
+// ==========================================
+// 15. RESOURCES
+// ==========================================
+
+function renderResources(){
+    const container=$("resourceCards");
+    container.replaceChildren();
+
+    const career=careerMatches[0];
+
+    if(!career){
+        showMessage(container,"Complete your assessment to receive career-related learning resources.");
+        return;
+    }
+
+    const resources=getCareerResources(career);
+
+    if(!resources.length){
+        showMessage(
+            container,
+            "No resources match this career category yet. Ask the administrator to add learning resources for "+career.interest+"."
+        );
+        return;
+    }
+
+    resources.forEach(resource=>{
+        const card=makeElement(
+            "div",
+            "bg-white border border-gray-100 rounded-2xl p-6"
+        );
+
+        card.append(
+            makeElement("div","w-12 h-12 bg-[#EFF7FF] rounded-xl flex items-center justify-center text-xl","📘"),
+            makeElement("h3","font-bold text-[#172F68] mt-5",resource.name),
+            makeElement("p","text-xs font-semibold text-[#7157E8] mt-2",resource.category),
+            makeElement("p","text-sm text-gray-500 mt-3 leading-relaxed",resource.description)
+        );
+
+        const url=safeLink(resource.url);
+
+        if(url){
+            const link=makeElement(
+                "a",
+                "inline-block mt-5 text-sm font-semibold text-[#7157E8]",
+                "Explore Resource →"
+            );
+
+            link.href=url;
+            link.target="_blank";
+            link.rel="noopener noreferrer";
+
+            card.appendChild(link);
+        }
+
+        container.appendChild(card);
+    });
+}
+
+// ==========================================
+// 16. CAREER DNA
+// ==========================================
+
+function renderCareerDNA(){
+    const interestScore=studentInterests.length?25:0;
+    const skillsScore=Math.min(35,studentSkills.length*7);
+    const goalScore=studentGoal?20:0;
+
+    const paceScore=(
+        assessment.pace||
+        assessment.learningHours||
+        assessment.learning_hours
+    )?20:0;
+
+    const readiness=Math.min(
+        100,
+        interestScore+skillsScore+goalScore+paceScore
+    );
+
+    $("readinessValue").textContent=readiness+"%";
+    $("readinessBar").style.width=readiness+"%";
+
+    $("readinessNote").textContent=
+        readiness>=80
+        ?"Strong starting profile. Use your roadmap to gain practical experience."
+        :readiness>=50
+        ?"Good foundation. Keep building skills and completing learning tasks."
+        :"Your profile is taking shape. Continue learning and improving your skills.";
+
+    $("dnaInterest").textContent=
+        studentInterests.length
+        ?studentInterests.slice(0,2).join(", ")
+        :"Not selected";
+
+    $("dnaSkills").textContent=studentSkills.length+" selected";
+
+    const top=careerMatches[0];
+
+    $("dnaFocus").textContent=
+        top&&top.missingSkills.length
+        ?top.missingSkills.slice(0,3).join(", ")
+        :top
+        ?"Build a practical project in "+top.name
+        :"Choose an interest and skills in your assessment.";
+}
+
+// ==========================================
+// 17. DASHBOARD INITIALIZATION
+// ==========================================
+
+async function renderDashboard(){
+    $("loadingState").classList.remove("hidden");
+    $("dashboardContent").classList.add("hidden");
+    $("emptyState").classList.add("hidden");
+
+    try{
+        const hasAssessment=await loadAssessment();
+
+        if(!hasAssessment){
+            $("loadingState").classList.add("hidden");
+            $("emptyState").classList.remove("hidden");
+            return;
+        }
+
+        if(!initializeAssessment()){
+            $("loadingState").classList.add("hidden");
+            $("emptyState").classList.remove("hidden");
+            return;
+        }
+
+        // Load all database data before generating recommendations.
+        await Promise.all([
+            loadCareerData(),
+            loadResourceData()
+        ]);
+
+        careerMatches=calculateCareerMatches();
+
+        renderCareerCards();
+        renderSkillGap();
+        renderCareerRealityCheck();
+        renderCareerDNA();
+
+        // Prepare tasks for the currently recommended career.
+        currentPlan=careerMatches[0]
+            ?getLearningPlan(careerMatches[0])
+            :null;
+
+        learningTasks=careerMatches[0]
+            ?buildLearningTasks(careerMatches[0])
+            :[];
+
+        await loadLearningProgress();
+
+        renderRoadmap();
+        renderLearningStudio();
+        updateProgress();
+        renderResources();
+
+        $("loadingState").classList.add("hidden");
+        $("dashboardContent").classList.remove("hidden");
+
+    }catch(error){
+        console.error("Dashboard initialization error:",error);
+
+        $("loadingState").classList.add("hidden");
+        $("emptyState").classList.remove("hidden");
+
+        $("emptyState").querySelector("h2").textContent="Unable to load your dashboard";
+        $("emptyState").querySelector("p").textContent=
+            error.message||"Please check your connection and try again.";
+    }
+}
+
+// ==========================================
+// 18. REFRESH DASHBOARD
+// ==========================================
+
+$("refreshDashboard").addEventListener("click",async function(){
+    const button=this;
+
+    button.textContent="Updating...";
+    button.disabled=true;
+
+    try{
+        savedProgress={};
+        await renderDashboard();
+        button.textContent="✓ Updated";
+    }catch(error){
+        console.error(error);
+        button.textContent="Update failed";
+    }
+
+    button.disabled=false;
+
+    setTimeout(()=>{
+        button.textContent="↻ Refresh Data";
+    },1800);
+});
+
+// ==========================================
+// 19. SIDEBAR NAVIGATION
+// ==========================================
+
+document.querySelectorAll(".sidebar-link").forEach(link=>{
+    link.addEventListener("click",function(){
+        document.querySelectorAll(".sidebar-link").forEach(item=>{
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+    });
+});
+
+// ==========================================
+// 20. START DASHBOARD
+// ==========================================
+
+renderDashboard();
+
+</script>
+
+<script src="skill-assistant.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,978 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assessment | SkillBridge AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f7fb;
+            color: #172554;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        .choice-card {
+            transition: all 0.2s ease;
+        }
+
+        .choice-card:hover {
+            border-color: #b7a8f5;
+            transform: translateY(-2px);
+        }
+
+        .choice-card:has(input:checked) {
+            border-color: #7157E8;
+            background: #F3EEFF;
+            box-shadow: 0 0 0 2px rgba(113,87,232,.08);
+        }
+
+        .choice-card input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .choice-check {
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .choice-card input:checked + .choice-content .choice-check {
+            background: #7157E8;
+            border-color: #7157E8;
+            color: white;
+        }
+
+        .choice-card input:checked + .choice-content .choice-check::after {
+            content: "✓";
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #7157E8 !important;
+            box-shadow: 0 0 0 4px rgba(113,87,232,.12);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg,#7157E8,#4F77D5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        button:focus-visible, a:focus-visible {
+            outline: 3px solid #b8adff;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="bg-white/90 backdrop-blur border-b border-purple-50 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#7157E8] flex items-center justify-center text-white font-bold text-lg">
+                S
+            </div>
+
+            <div>
+                <h1 class="font-extrabold text-[#172F68]">
+                    SkillBridge AI
+                </h1>
+                <p class="text-[11px] text-gray-400">
+                    Smart Career & Skill Roadmap
+                </p>
+            </div>
+        </a>
+
+        <a href="dashboard.html"
+           class="text-sm font-semibold text-gray-500 hover:text-[#7157E8]">
+            Dashboard →
+        </a>
+    </div>
+</nav>
+
+
+<!-- MAIN -->
+<main class="max-w-5xl mx-auto px-5 py-10 md:py-14">
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F1EAFF] via-[#F8F7FF] to-[#EAF4FF] p-7 md:p-10 mb-8">
+
+        <div class="absolute -top-16 -right-16 w-48 h-48 bg-purple-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-20 w-32 h-32 bg-blue-200/30 rounded-full blur-3xl"></div>
+
+        <div class="relative">
+
+            <div class="inline-flex items-center gap-2 bg-white/80 text-[#7157E8] px-4 py-2 rounded-full text-xs font-bold mb-5">
+                <span>✦</span>
+                PERSONALIZED CAREER DISCOVERY
+            </div>
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-[#172F68] leading-tight max-w-2xl">
+                Your future starts with
+                <span class="gradient-text">understanding yourself.</span>
+            </h1>
+
+            <p class="text-gray-600 leading-relaxed mt-5 max-w-2xl">
+                Answer a few questions about your education, interests
+                and skills. We'll help you explore career paths and
+                build a learning roadmap.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-7 text-sm">
+
+                <div class="flex items-center gap-2 text-gray-600">
+                    <span class="w-8 h-8 rounded-lg bg-white flex items-center justify-center">✦</span>
+                    <span>Personalized suggestions</span>
+                </div>
+
+                <div class="flex items-center gap-2 text-gray-600">
+                    <span class="w-8 h-8 rounded-lg bg-white flex items-center justify-center">✓</span>
+                    <span>Skill gap overview</span>
+                </div>
+
+                <div class="flex items-center gap-2 text-gray-600">
+                    <span class="w-8 h-8 rounded-lg bg-white flex items-center justify-center">↗</span>
+                    <span>Learning roadmap</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ASSESSMENT FORM -->
+    <form id="assessmentForm" class="space-y-8">
+
+        <!-- STEP 01: PERSONAL INFORMATION -->
+        <section class="bg-white rounded-[28px] border border-purple-50 shadow-sm p-6 md:p-8">
+
+            <div class="flex gap-4 items-start mb-7">
+                <div class="w-12 h-12 rounded-2xl bg-[#F3EEFF] flex items-center justify-center text-xl">
+                    👤
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-[#7157E8] uppercase tracking-wider">
+                        Step 01
+                    </p>
+
+                    <h2 class="text-xl md:text-2xl font-bold text-[#172F68] mt-1">
+                        About You
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Tell us a little about your educational background.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+
+                <div>
+                    <label for="studentName" class="block text-sm font-semibold mb-2">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        name="studentName"
+                        required
+                        maxlength="100"
+                        placeholder="Enter your name"
+                        class="w-full border border-gray-200 px-4 py-3.5 bg-[#FCFBFF]">
+                </div>
+
+                <div>
+                    <label for="education" class="block text-sm font-semibold mb-2">
+                        Education Level
+                    </label>
+
+                    <select
+                        id="education"
+                        name="education"
+                        required
+                        class="w-full border border-gray-200 px-4 py-3.5 bg-[#FCFBFF]">
+
+                        <option value="">Select education level</option>
+                        <option value="Matriculation">Matriculation</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Undergraduate">Undergraduate</option>
+                        <option value="Graduate">Graduate</option>
+                        <option value="Postgraduate">Postgraduate</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="field" class="block text-sm font-semibold mb-2">
+                        Field of Study
+                    </label>
+
+                    <input
+                        type="text"
+                        id="field"
+                        name="field"
+                        required
+                        maxlength="150"
+                        placeholder="e.g. Information Technology"
+                        class="w-full border border-gray-200 px-4 py-3.5 bg-[#FCFBFF]">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STEP 02: INTERESTS -->
+        <section class="bg-white rounded-[28px] border border-purple-50 shadow-sm p-6 md:p-8">
+
+            <div class="flex gap-4 items-start mb-7">
+                <div class="w-12 h-12 rounded-2xl bg-[#EFF7FF] flex items-center justify-center text-xl">
+                    ✨
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-[#7157E8] uppercase tracking-wider">
+                        Step 02
+                    </p>
+
+                    <h2 class="text-xl md:text-2xl font-bold text-[#172F68] mt-1">
+                        What Interests You?
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Choose the areas you'd enjoy exploring. Select multiple options.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <label class="choice-card relative border border-gray-200 rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" name="interests" value="Programming">
+                    <div class="choice-content flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#F3EEFF] flex items-center justify-center text-lg">💻</div>
+                            <div>
+                                <p class="font-semibold text-sm">Programming</p>
+                                <p class="text-xs text-gray-400 mt-1">Logic & coding</p>
+                            </div>
+                        </div>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" name="interests" value="Web Development">
+                    <div class="choice-content flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#EFF7FF] flex items-center justify-center text-lg">🌐</div>
+                            <div>
+                                <p class="font-semibold text-sm">Web Development</p>
+                                <p class="text-xs text-gray-400 mt-1">Websites & apps</p>
+                            </div>
+                        </div>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" name="interests" value="Design">
+                    <div class="choice-content flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#FFF3EC] flex items-center justify-center text-lg">🎨</div>
+                            <div>
+                                <p class="font-semibold text-sm">Design</p>
+                                <p class="text-xs text-gray-400 mt-1">Creativity & UI</p>
+                            </div>
+                        </div>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" name="interests" value="Data Analysis">
+                    <div class="choice-content flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#EFFAF3] flex items-center justify-center text-lg">📊</div>
+                            <div>
+                                <p class="font-semibold text-sm">Data Analysis</p>
+                                <p class="text-xs text-gray-400 mt-1">Data & insights</p>
+                            </div>
+                        </div>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" name="interests" value="Cybersecurity">
+                    <div class="choice-content flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#F3EEFF] flex items-center justify-center text-lg">🔐</div>
+                            <div>
+                                <p class="font-semibold text-sm">Cybersecurity</p>
+                                <p class="text-xs text-gray-400 mt-1">Digital protection</p>
+                            </div>
+                        </div>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" name="interests" value="Business">
+                    <div class="choice-content flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#EFF7FF] flex items-center justify-center text-lg">📈</div>
+                            <div>
+                                <p class="font-semibold text-sm">Business</p>
+                                <p class="text-xs text-gray-400 mt-1">Strategy & planning</p>
+                            </div>
+                        </div>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+            </div>
+
+            <p id="interestError" class="hidden text-sm text-red-500 mt-5">
+                Please select at least one interest.
+            </p>
+
+        </section>
+
+
+        <!-- STEP 03: CURRENT SKILLS -->
+        <section class="bg-white rounded-[28px] border border-purple-50 shadow-sm p-6 md:p-8">
+
+            <div class="flex gap-4 items-start mb-7">
+                <div class="w-12 h-12 rounded-2xl bg-[#EFFAF3] flex items-center justify-center text-xl">
+                    🧩
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-[#7157E8] uppercase tracking-wider">
+                        Step 03
+                    </p>
+
+                    <h2 class="text-xl md:text-2xl font-bold text-[#172F68] mt-1">
+                        Your Current Skills
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Select skills you have already learned or practiced.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="HTML and CSS">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">HTML and CSS</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="JavaScript">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">JavaScript</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Python">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Python</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Communication">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Communication</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Problem Solving">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Problem Solving</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="MS Office">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">MS Office</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Design Tools">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Design Tools</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Creativity">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Creativity</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Networking">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Networking</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Linux">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Linux</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+                <label class="choice-card relative border border-gray-200 rounded-xl p-4 cursor-pointer">
+                    <input type="checkbox" name="skills" value="Data Visualization">
+                    <div class="choice-content flex justify-between items-center">
+                        <span class="text-sm font-medium">Data Visualization</span>
+                        <div class="choice-check"></div>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+
+        <!-- STEP 04: GOALS AND LEARNING PACE -->
+        <section class="bg-white rounded-[28px] border border-purple-50 shadow-sm p-6 md:p-8">
+
+            <div class="flex gap-4 items-start mb-7">
+                <div class="w-12 h-12 rounded-2xl bg-[#FFF3EC] flex items-center justify-center text-xl">
+                    🚀
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-[#7157E8] uppercase tracking-wider">
+                        Step 04
+                    </p>
+
+                    <h2 class="text-xl md:text-2xl font-bold text-[#172F68] mt-1">
+                        Your Goals & Learning Pace
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Tell us what you want to achieve.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label for="goal" class="block text-sm font-semibold mb-3">
+                    What is your main career goal?
+                </label>
+
+                <select
+                    id="goal"
+                    name="goal"
+                    required
+                    class="w-full border border-gray-200 px-4 py-3.5 bg-[#FCFBFF]">
+
+                    <option value="">Choose your goal</option>
+                    <option value="Get a job">Get a job</option>
+                    <option value="Become a freelancer">Become a freelancer</option>
+                    <option value="Improve skills">Improve my skills</option>
+                    <option value="Start a business">Start a business</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="pace" class="block text-sm font-semibold mb-3">
+                    How much time can you dedicate to learning daily?
+                </label>
+
+                <select
+                    id="pace"
+                    name="pace"
+                    required
+                    class="w-full border border-gray-200 px-4 py-3.5 bg-[#FCFBFF]">
+
+                    <option value="">Choose your learning pace</option>
+                    <option value="Less than 1 hour">Less than 1 hour</option>
+                    <option value="1-2 hours">1-2 hours daily</option>
+                    <option value="3-4 hours">3-4 hours daily</option>
+                    <option value="More than 4 hours">More than 4 hours daily</option>
+                </select>
+            </div>
+
+        </section>
+
+
+        <!-- SUBMIT SECTION -->
+        <section class="bg-gradient-to-r from-[#F3EEFF] to-[#EFF7FF] rounded-[28px] p-7 md:p-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+
+                <div>
+                    <h2 class="text-xl font-bold text-[#172F68]">
+                        Ready to discover your path?
+                    </h2>
+
+                    <p class="text-gray-500 text-sm mt-2">
+                        Review your information before continuing.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+
+                    <button
+                        type="reset"
+                        class="bg-white text-gray-600 px-6 py-3 rounded-xl font-semibold border border-gray-200 hover:bg-gray-50">
+                        Reset
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="submitAssessment"
+                        class="bg-[#7157E8] text-white px-7 py-3 rounded-xl font-semibold shadow-sm hover:bg-[#5d45cc]">
+                        Review Assessment →
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+    </form>
+
+
+    <!-- ASSESSMENT PREVIEW -->
+    <section id="preview"
+        class="hidden bg-white border border-purple-100 rounded-[28px] shadow-sm p-6 md:p-8 mt-8">
+
+        <div class="flex items-start gap-4 mb-7">
+
+            <div class="w-12 h-12 rounded-2xl bg-[#EFFAF3] flex items-center justify-center text-xl">
+                ✓
+            </div>
+
+            <div>
+                <p class="text-xs font-bold text-green-600 uppercase tracking-wider">
+                    Assessment Review
+                </p>
+
+                <h2 id="previewHeading"
+                    class="text-2xl font-extrabold text-[#172F68] mt-2">
+                    Your Assessment
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Please review your answers before entering your dashboard.
+                </p>
+            </div>
+
+        </div>
+
+        <div id="previewDetails" class="grid sm:grid-cols-2 gap-4"></div>
+
+        <div class="flex flex-wrap gap-3 mt-8">
+
+            <button
+                type="button"
+                id="editButton"
+                class="bg-gray-100 text-gray-700 px-6 py-3 rounded-xl font-semibold hover:bg-gray-200">
+                ← Edit Answers
+            </button>
+
+            <button
+                type="button"
+                id="continueButton"
+                class="bg-[#7157E8] text-white px-7 py-3 rounded-xl font-semibold hover:bg-[#5d45cc]">
+                Continue to Dashboard →
+            </button>
+
+        </div>
+
+        <p id="saveMessage" class="hidden text-sm mt-4" role="alert"></p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="text-center py-10 text-xs text-gray-400">
+    SkillBridge AI · Discover your path. Build your future.
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // ==========================================
+    // 1. LOGIN CHECK
+    // ==========================================
+
+    if (sessionStorage.getItem("skillbridgeLoggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+
+
+    // ==========================================
+    // 2. GET HTML ELEMENTS
+    // ==========================================
+
+    const form = document.getElementById("assessmentForm");
+    const preview = document.getElementById("preview");
+    const interestError = document.getElementById("interestError");
+
+    const continueButton = document.getElementById("continueButton");
+    const editButton = document.getElementById("editButton");
+
+    const studentNameInput = document.getElementById("studentName");
+    const previewHeading = document.getElementById("previewHeading");
+    const previewDetails = document.getElementById("previewDetails");
+    const saveMessage = document.getElementById("saveMessage");
+
+
+    // ==========================================
+    // 3. GET LOGGED-IN USER NAME
+    // ==========================================
+
+    const savedName = sessionStorage.getItem("skillbridgeUserName");
+
+    if (savedName && studentNameInput) {
+        studentNameInput.value = savedName;
+    }
+
+
+    // ==========================================
+    // 4. FORM SUBMISSION AND VALIDATION
+    // ==========================================
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const interests = Array.from(
+            document.querySelectorAll('input[name="interests"]:checked')
+        ).map(item => item.value);
+
+        // At least one interest is required
+        if (interests.length === 0) {
+
+            interestError.classList.remove("hidden");
+
+            document.querySelector('input[name="interests"]').focus();
+
+            return;
+        }
+
+        interestError.classList.add("hidden");
+
+        // Collect form data
+        const data = new FormData(form);
+
+        const assessment = {
+
+            studentName: String(data.get("studentName") || "").trim(),
+
+            education: String(data.get("education") || "").trim(),
+
+            field: String(data.get("field") || "").trim(),
+
+            studyField: String(data.get("field") || "").trim(),
+
+            interests: interests,
+
+            skills: data.getAll("skills"),
+
+            goal: String(data.get("goal") || "").trim(),
+
+            careerGoal: String(data.get("goal") || "").trim(),
+
+            pace: String(data.get("pace") || "").trim(),
+
+            learningHours: String(data.get("pace") || "").trim(),
+
+            extra: ""
+
+        };
+
+
+        // Store assessment temporarily in browser
+        sessionStorage.setItem(
+            "skillbridgeAssessment",
+            JSON.stringify(assessment)
+        );
+
+
+        // Display preview heading
+        previewHeading.textContent =
+            "Nice to meet you, " + assessment.studentName + "!";
+
+
+        // Prepare preview information
+        const details = [
+
+            ["Student Name", assessment.studentName],
+
+            ["Education", assessment.education],
+
+            ["Field of Study", assessment.field],
+
+            ["Career Interests", assessment.interests.join(", ")],
+
+            [
+                "Current Skills",
+                assessment.skills.length
+                    ? assessment.skills.join(", ")
+                    : "No skills selected"
+            ],
+
+            ["Main Goal", assessment.goal],
+
+            ["Learning Pace", assessment.pace]
+
+        ];
+
+
+        // Clear previous preview
+        previewDetails.replaceChildren();
+
+
+        // Create preview cards
+        details.forEach(function(item) {
+
+            const card = document.createElement("div");
+
+            card.className =
+                "bg-[#F8F7FF] border border-purple-50 rounded-2xl p-5";
+
+
+            const heading = document.createElement("p");
+
+            heading.className =
+                "text-xs font-bold uppercase tracking-wider text-gray-400";
+
+            heading.textContent = item[0];
+
+
+            const value = document.createElement("p");
+
+            value.className =
+                "text-sm font-semibold text-[#172F68] mt-2 break-words";
+
+            value.textContent = item[1] || "Not provided";
+
+
+            card.append(heading, value);
+
+            previewDetails.appendChild(card);
+
+        });
+
+
+        // Show preview
+        preview.classList.remove("hidden");
+
+        saveMessage.classList.add("hidden");
+
+        preview.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+
+    // ==========================================
+    // 5. RESET FORM
+    // ==========================================
+
+    form.addEventListener("reset", function() {
+
+        interestError.classList.add("hidden");
+
+        preview.classList.add("hidden");
+
+        saveMessage.classList.add("hidden");
+
+        sessionStorage.removeItem("skillbridgeAssessment");
+
+    });
+
+
+    // ==========================================
+    // 6. EDIT ANSWERS
+    // ==========================================
+
+    editButton.addEventListener("click", function() {
+
+        preview.classList.add("hidden");
+
+        form.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        studentNameInput.focus();
+
+    });
+
+
+    // ==========================================
+    // 7. SAVE ASSESSMENT IN MYSQL
+    // ==========================================
+
+    continueButton.addEventListener("click", async function() {
+
+        const savedAssessment =
+            sessionStorage.getItem("skillbridgeAssessment");
+
+
+        if (!savedAssessment) {
+
+            alert("Please complete your assessment first.");
+
+            return;
+        }
+
+
+        let assessment;
+
+        try {
+
+            assessment = JSON.parse(savedAssessment);
+
+        } catch (error) {
+
+            alert("Your assessment data is invalid. Please complete it again.");
+
+            return;
+        }
+
+
+        // Disable button while saving
+        continueButton.disabled = true;
+
+        const originalText = continueButton.textContent;
+
+        continueButton.textContent = "Saving Assessment...";
+
+        saveMessage.classList.add("hidden");
+
+
+        try {
+
+            // Send assessment data to PHP backend
+            const response = await fetch("backend/save_assessment.php", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                credentials: "same-origin",
+
+                body: JSON.stringify(assessment)
+
+            });
+
+
+            // Read server response
+            const responseText = await response.text();
+
+            let result;
+
+            try {
+
+                result = JSON.parse(responseText);
+
+            } catch (error) {
+
+                throw new Error(
+                    "Invalid server response. Please check save_assessment.php."
+                );
+
+            }
+
+
+            // Check response
+            if (!response.ok || !result.success) {
+
+                throw new Error(
+                    result.message || "Assessment could not be saved."
+                );
+
+            }
+
+
+            // Save successful status
+            sessionStorage.setItem(
+                "skillbridgeAssessmentSaved",
+                "true"
+            );
+
+
+            // Move to dashboard
+            window.location.href = "dashboard.html";
+
+
+        } catch (error) {
+
+            // Show error message
+            saveMessage.textContent =
+                error.message || "Something went wrong while saving your assessment.";
+
+            saveMessage.className =
+                "text-sm mt-4 text-red-600";
+
+            continueButton.disabled = false;
+
+            continueButton.textContent = originalText;
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
